@@ -1,0 +1,218 @@
+:root {
+    --bg-color: #0f172a;
+    --panel-bg: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --color-sin: #38bdf8;
+    --color-cos: #f87171;
+    --color-tan: #4ade80;
+    --color-pi: #10b981;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+    max-width: 800px;
+}
+
+h1 {
+    margin: 0 0 10px 0;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+p {
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.container {
+    background-color: var(--panel-bg);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 950px;
+}
+
+canvas {
+    background-color: #0b1329;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 910px;
+    height: auto;
+    aspect-ratio: 910 / 400;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    border-top: 1px solid #334155;
+    padding-top: 20px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.control-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+    width: 100%;
+}
+
+.control-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #0f172a;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+}
+
+.control-item label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    min-width: 100px;
+}
+
+.btn-group {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    background-color: #334155;
+    color: var(--text-main);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #475569;
+}
+
+input[type="range"] {
+    flex: 1;
+    accent-color: var(--color-sin);
+    cursor: pointer;
+}
+
+input[type="number"] {
+    background-color: #1e293b;
+    color: var(--text-main);
+    border: 1px solid #475569;
+    padding: 6px 10px;
+    border-radius: 6px;
+    width: 75px;
+    font-family: monospace;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text-main);
+}
+
+.checkbox-container input {
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+}
+
+#chk-pi-pause { accent-color: var(--color-pi); }
+#chk-show-sin { accent-color: var(--color-sin); }
+#chk-show-cos { accent-color: var(--color-cos); }
+#chk-show-tan { accent-color: var(--color-tan); }
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 15px;
+    width: 100%;
+}
+
+.stat-card {
+    background-color: #0f172a;
+    padding: 12px;
+    border-radius: 6px;
+    border-left: 4px solid #334155;
+}
+
+.stat-card.sin { border-left-color: var(--color-sin); }
+.stat-card.cos { border-left-color: var(--color-cos); }
+.stat-card.tan { border-left-color: var(--color-tan); }
+.stat-card.pi { border-left-color: var(--color-pi); }
+
+.stat-card:first-child {
+    grid-column: span 2;
+}
+
+.stat-card.pi {
+    grid-column: span 2;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-family: monospace;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.stat-card:first-child .stat-value {
+    font-size: clamp(0.65rem, 2vw, 0.9rem);
+    white-space: nowrap;
+}
+
+.stat-card.pi .stat-value {
+    white-space: nowrap;
+}
+
+@media (max-width: 500px) {
+    .stat-card:first-child,
+    .stat-card.pi {
+        grid-column: 1 / -1;
+    }
+}

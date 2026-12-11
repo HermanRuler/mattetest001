@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trigonometri på én figur - Korrigert Tidsakse & Full Styring</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Trigonometri på én figur</h1>
+        <p>Be safe. Have fun.</p>
+    </header>
+
+    <div class="container">
+        <canvas id="trigCanvas" width="1820" height="800"></canvas>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-label">Vinkel (θ)</div>
+                <div id="val-angle" class="stat-value">0° / 0.000 rad</div>
+            </div>
+            <div class="stat-card pi">
+                <div class="stat-label">Eksakt vinkel</div>
+                <div id="val-exact" class="stat-value">-</div>
+            </div>
+            <div class="stat-card sin">
+                <div class="stat-label">Sinus</div>
+                <div id="val-sin" class="stat-value">0.000</div>
+            </div>
+            <div class="stat-card cos">
+                <div class="stat-label">Cosinus</div>
+                <div id="val-cos" class="stat-value">1.000</div>
+            </div>
+            <div class="stat-card tan">
+                <div class="stat-label">Tangens</div>
+                <div id="val-tan" class="stat-value">0.000</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="row">
+                <div class="btn-group">
+                    <button id="btn-play">Pause</button>
+                    <button id="btn-reset">Nullstill</button>
+                </div>
+
+                <div class="control-item">
+                    <label for="input-turns">Antall runder:</label>
+                    <input type="number" id="input-turns" min="1" max="1000" step="1" value="2">
+                </div>
+                
+                <div class="control-item" style="border: none; background: transparent; padding: 0;">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="chk-pi-pause">
+                        Pause ved eksakte π-verdier
+                    </label>
+                    <input type="number" id="input-pause-sec" min="0.5" max="10" step="0.5" value="1.0" style="width: 50px; margin-left: 10px; padding: 4px 6px;">
+                    <span style="font-size: 0.85rem; color: var(--text-muted); margin-left: 4px;">sek</span>
+                </div>
+            </div>
+
+            <div class="row" style="background-color: #0f172a; padding: 10px 15px; border-radius: 8px; border: 1px solid #334155;">
+                <span style="font-size: 0.85rem; color: var(--text-muted); min-width: 100px;">Vis grafer:</span>
+                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                    <label class="checkbox-container" style="color: var(--color-sin);">
+                        <input type="checkbox" id="chk-show-sin" checked> Sinus
+                    </label>
+                    <label class="checkbox-container" style="color: var(--color-cos);">
+                        <input type="checkbox" id="chk-show-cos" checked> Cosinus
+                    </label>
+                    <label class="checkbox-container" style="color: var(--color-tan);">
+                        <input type="checkbox" id="chk-show-tan" checked> Tangens
+                    </label>
+                </div>
+            </div>
+
+            <div class="control-grid">
+                <div class="control-item">
+                    <label for="slider-speed">Rotasjonsfart:</label>
+                    <input type="range" id="slider-speed" min="0" max="0.05" step="0.0005" value="0.0075">
+                </div>
+                
+                <div class="control-item">
+                    <label for="slider-angle">Skyveknapp:</label>
+                    <input type="range" id="slider-angle" min="0" max="360" step="1" value="0">
+                </div>
+            </div>
+
+            <div class="control-grid">
+                <div class="control-item">
+                    <label for="input-deg">Manuelt (°):</label>
+                    <input type="number" id="input-deg" min="0" max="360" step="1" value="0" style="flex: 1;">
+                </div>
+                
+                <div class="control-item">
+                    <label for="input-rad">Manuelt (rad):</label>
+                    <input type="number" id="input-rad" min="0" max="6.283" step="0.001" value="0.000" style="flex: 1;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
