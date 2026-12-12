@@ -242,6 +242,36 @@
       background: #f3f6f4; border-left: 4px solid var(--green);
       border-radius: 8px; color: var(--ink); font-family: Georgia, serif; font-size: 20px;
     }
+    .worked-example {
+      margin: 18px 0;
+      padding: 16px 18px;
+      border: 1px solid #dce8df;
+      border-radius: 12px;
+      background: #f8faf8;
+    }
+    .worked-example h4 { margin: 0 0 8px; color: var(--green-dark); }
+    .worked-example p { margin: 6px 0 12px; }
+    .worked-example pre {
+      width: fit-content;
+      max-width: 100%;
+      overflow-x: auto;
+      margin: 10px 0 0;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: white;
+      color: var(--ink);
+      font: 700 18px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: pre;
+    }
+    .example-level {
+      display: inline-block;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
     .math-fraction {
       display: inline-grid;
       grid-template-rows: auto 2px auto;
@@ -617,15 +647,118 @@
         <code>3 + 4 · 2 = 3 + 8 = 11<br>(3 + 4) · 2 = 7 · 2 = 14</code>
         <p>Et overslag hjelper deg å oppdage svar som virker urimelige. Her er 28 + 17 omtrent 30 + 20 = 50, så 45 er et rimelig svar.</p>` },
       tall: { short:"Tall", icon:"ℕ", title:"Tall og tallforståelse", intro:"Se hvordan tall kan representeres, sammenlignes og regnes med.", lesson:`
-        <h3>Plassverdi</h3>
-        <p>Et siffer får verdi ut fra plassen det står på. Fra høyre har vi enere, tiere, hundrere og tusener. I desimaltall fortsetter plassene etter komma med tideler, hundredeler og tusendeler.</p>
-        <code>3 482 = 3 000 + 400 + 80 + 2<br>5,27 = 5 + 0,2 + 0,07</code>
-        <h3>Sammenligne og ordne tall</h3>
-        <p>Sammenlign først den største plassverdien der tallene er ulike. Tallet med størst siffer på denne plassen er størst. På tallinja ligger tallene lenger til høyre jo større de er.</p>
-        <code>4,8 &gt; 4,35 fordi 4,80 &gt; 4,35</code>
-        <h3>Potenser og kvadratrøtter</h3>
-        <p>En potens viser gjentatt multiplikasjon. Eksponenten forteller hvor mange ganger grunntallet brukes. Kvadratroten spør hvilket tall ganget med seg selv som gir tallet under rottegnet.</p>
-        <code>4² = 4 · 4 = 16<br>√25 = 5 fordi 5 · 5 = 25</code>` },
+        <h3>Plassverdi – hvert siffer har en plass</h3>
+        <p>Fra høyre finner vi enere, tiere, hundrere og tusener. Etter komma kommer tideler, hundredeler og tusendeler. Et siffer betyr derfor ulikt avhengig av hvor det står.</p>
+        <div class="worked-example">
+          <span class="example-level">Lett · les og del opp tallet</span>
+          <h4>3 482 består av tusener, hundrere, tiere og enere</h4>
+          <pre>3 482
+= 3 000
+  + 400
+  +  80
+  +   2</pre>
+        </div>
+        <div class="worked-example">
+          <span class="example-level">Lett · desimaltall</span>
+          <h4>5,27 betyr 5 hele, 2 tideler og 7 hundredeler</h4>
+          <pre>5,27
+= 5 + 0,2 + 0,07</pre>
+        </div>
+        <h3>Sammenligne, ordne og runde av</h3>
+        <p>Sammenlign sifrene fra venstre. Når du runder av, ser du på sifferet rett til høyre for plassen du runder til: 5 eller mer betyr opp, 4 eller mindre betyr at tallet står.</p>
+        <div class="worked-example">
+          <span class="example-level">Lett · sammenlign desimaltall</span>
+          <h4>Skriv like mange desimalplasser før du sammenligner</h4>
+          <pre>4,8 = 4,80
+4,35 = 4,35
+4,80 &gt; 4,35</pre>
+        </div>
+        <div class="worked-example">
+          <span class="example-level">Middels · avrunding</span>
+          <h4>Rund 3 768 av til nærmeste hundrer</h4>
+          <pre>3 768
+hundrere: 7
+tiere:    6  → rund opp
+3 768 ≈ 3 800</pre>
+        </div>
+        <h3>Regn ut slik du setter det opp for hånd</h3>
+        <p>Still ener under ener, tier under tier og hundrer under hundrer. Ved desimaltall skal kommaene stå rett under hverandre. Vis gjerne mellomregningen, så er det lettere å oppdage en feil.</p>
+        <div class="worked-example">
+          <span class="example-level">Lett · addisjon med oppstilling</span>
+          <h4>Legg sammen 278 og 156</h4>
+          <pre>  278
++ 156
+-----
+  434</pre>
+          <p>8 + 6 = 14: skriv 4 og før 1 tier videre. 7 + 5 + 1 = 13: skriv 3 og før 1 hundrer videre.</p>
+        </div>
+        <div class="worked-example">
+          <span class="example-level">Middels · subtraksjon med veksling</span>
+          <h4>Regn ut 402 − 178</h4>
+          <pre>  402
+- 178
+-----
+  224</pre>
+          <p>Du kan ikke trekke 8 fra 2. Veksle én tier til 10 enere; veksle også én hundrer til 10 tiere når du trenger det.</p>
+        </div>
+        <div class="worked-example">
+          <span class="example-level">Middels · multiplikasjon</span>
+          <h4>Regn ut 34 · 12 ved å dele opp 12</h4>
+          <pre>   34
+×  12
+-----
+   68   (34 · 2)
+  340   (34 · 10)
+-----
+  408</pre>
+        </div>
+        <div class="worked-example">
+          <span class="example-level">Middels · divisjon med oppstilling</span>
+          <h4>Regn ut 936 ÷ 4</h4>
+          <pre>936 ÷ 4 = 234
+ 8       (2 · 4)
+ ─
+13
+12      (3 · 4)
+──
+ 16
+ 16     (4 · 4)
+ ──
+  0</pre>
+          <p>Del én plassverdi om gangen: 9 hundrere delt på 4 gir 2 hundrere og 1 hundrer til overs. Ta med neste siffer og fortsett med 13 tiere, så 16 enere.</p>
+        </div>
+        <div class="worked-example">
+          <span class="example-level">Vanskelig · desimalsubtraksjon</span>
+          <h4>Still kommaene under hverandre og fyll på med en null</h4>
+          <pre>  12,40
+-  3,75
+-------
+   8,65</pre>
+          <p>12,4 er det samme som 12,40. Nullplassen gjør det enklere å trekke fra hundredeler uten å endre verdien.</p>
+        </div>
+        <h3>Negative tall, potenser og røtter</h3>
+        <p>På tallinja er tall lenger til høyre størst. Når du trekker fra et positivt tall, går du mot venstre. En potens er gjentatt multiplikasjon, mens kvadratroten spør hvilket tall ganget med seg selv som gir tallet under rottegnet.</p>
+        <div class="worked-example">
+          <span class="example-level">Vanskelig · negative tall</span>
+          <h4>Regn ut −3 + 8 − 6</h4>
+          <pre>−3 + 8 − 6
+=  5 − 6
+= −1</pre>
+        </div>
+        <div class="worked-example">
+          <span class="example-level">Vanskelig · regnerekkefølge og potens</span>
+          <h4>Potens før multiplikasjon, og multiplikasjon før addisjon</h4>
+          <pre>3 + 2 · 4²
+= 3 + 2 · 16
+= 3 + 32
+= 35</pre>
+        </div>
+        <div class="worked-example">
+          <span class="example-level">Vanskelig · kvadratrot</span>
+          <h4>Finn tallet som ganget med seg selv blir 144</h4>
+          <pre>12 · 12 = 144
+√144 = 12</pre>
+        </div>` },
       brok: { short:"Brøk", icon:"½", title:"Brøk", intro:"Brøk beskriver deler av en helhet og forholdet mellom mengder.", lesson:`
         <h3>Teller og nevner</h3>
         <p>Brøkstreken betyr «delt på». Tallet over streken, <strong>telleren</strong>, forteller hvor mange av de like store delene vi har. Tallet under streken, <strong>nevneren</strong>, forteller hvor mange like store deler én helhet er delt i. Nevneren kan aldri være null.</p>
@@ -931,6 +1064,12 @@
       const shuffled = options.slice(shift).concat(options.slice(0, shift));
       return { q:text, a:shuffled, c:shuffled.indexOf(correct) };
     }
+    function choiceQuestion(text, choices, correct, seed) {
+      const options = choices.map(String);
+      const shift = seed % options.length;
+      const shuffled = options.slice(shift).concat(options.slice(0, shift));
+      return { q:text, a:shuffled, c:shuffled.indexOf(String(correct)) };
+    }
     function gcd(a, b) {
       a = Math.abs(a);
       b = Math.abs(b);
@@ -974,9 +1113,74 @@
         return numericQuestion(`Regn ut ${b} · ${tier+1}.`, b*(tier+1), n);
       }
       if (topic === "tall") {
-        const a = 2 + n, b = 2 + (n*3) % 7;
-        if (grade >= 8 && index % 2 === 0) return numericQuestion(`Hva er ${a}² + ${b} + ${tier}?`, a*a+b+tier, n);
-        return numericQuestion(`Regn ut ${a} · ${b} + ${tier}.`, a*b+tier, n);
+        const type = index % 5;
+        if (tier === 1) {
+          if (type === 0) {
+            const thousands = 2 + n % 6, hundreds = n % 10, tens = (n * 3) % 10, ones = (n * 7) % 10;
+            const value = thousands * 1000 + hundreds * 100 + tens * 10 + ones;
+            return numericQuestion(`Hva er verdien til sifferet ${hundreds} i tallet ${value.toLocaleString("nb-NO")}?`, hundreds * 100, n);
+          }
+          if (type === 1) {
+            const thousands = 1 + n % 8, hundreds = (n * 3) % 10, tens = (n * 7) % 10, ones = (n * 4) % 10;
+            const value = thousands * 1000 + hundreds * 100 + tens * 10 + ones;
+            return numericQuestion(`Hvilket tall er ${thousands} 000 + ${hundreds * 100} + ${tens * 10} + ${ones}?`, value, n);
+          }
+          if (type === 2) {
+            const value = 120 + n * 13;
+            return numericQuestion(`Rund ${value} av til nærmeste tier.`, Math.round(value / 10) * 10, n);
+          }
+          if (type === 3) {
+            const value = 2 + n % 8, tens = (n * 3) % 10;
+            return numericQuestion(`Hvor mange tideler er det i ${value},${tens}?`, value * 10 + tens, n);
+          }
+          const first = 2400 + n * 7;
+          const choices = [first, first + 13, first - 7, first + (n % 2 === 0 ? -3 : 21)];
+          const formattedChoices = choices.map(value => value.toLocaleString("nb-NO"));
+          return choiceQuestion(
+            `Hvilket tall er størst: ${formattedChoices.join(", ")}?`,
+            formattedChoices,
+            Math.max(...choices).toLocaleString("nb-NO"),
+            n
+          );
+        }
+        if (tier === 2) {
+          if (type === 0) {
+            const a = 238 + n * 11, b = 147 + n * 7;
+            return numericQuestion(`Still opp og regn ut ${a} + ${b}.`, a + b, n);
+          }
+          if (type === 1) {
+            const a = 520 + n * 13, b = 176 + n * 5;
+            return numericQuestion(`Regn ut ${a} − ${b}.`, a - b, n);
+          }
+          if (type === 2) {
+            const a = 12 + n, b = 3 + n % 8;
+            return numericQuestion(`Regn ut ${a} · ${b}.`, a * b, n);
+          }
+          if (type === 3) {
+            const divisor = 3 + n % 7, quotient = 12 + n * 2;
+            return numericQuestion(`Regn ut ${divisor * quotient} ÷ ${divisor}.`, quotient, n);
+          }
+          const value = 1200 + n * 37;
+          return numericQuestion(`Rund ${value.toLocaleString("nb-NO")} av til nærmeste hundrer.`, Math.round(value / 100) * 100, n);
+        }
+        if (type === 0) {
+          const a = 4 + n % 9, b = 3 + n % 7;
+          return numericQuestion(`Regn ut −${a} + ${b * 2} − ${b}.`, -a + b, n);
+        }
+        if (type === 1) {
+          const a = 2 + n % 5, b = 3 + n % 4;
+          return numericQuestion(`Regn ut ${a} + 2 · ${b}².`, a + 2 * b * b, n);
+        }
+        if (type === 2) {
+          const root = 4 + n % 12;
+          return numericQuestion(`Hva er √${root * root}?`, root, n);
+        }
+        if (type === 3) {
+          const a = 2 + n % 8, b = 3 + n % 9;
+          return numericQuestion(`Regn ut (${a} + ${b}) · 3 − ${a}.`, (a + b) * 3 - a, n);
+        }
+        const a = 1.2 + (n % 5) / 10, b = 0.3 + (n % 4) / 10;
+        return numericQuestion(`Regn ut ${formatNumber(a, true)} + ${formatNumber(b, true)}.`, a + b, n, true);
       }
       if (topic === "brok") {
         if (n % 4 === 0) {
@@ -1054,7 +1258,11 @@
     function makeQuestionSet(topicId, level) {
       const areas = {
         regning:["Addisjon","Subtraksjon","Multiplikasjon"],
-        tall:["Potenser","Regneoperasjoner"],
+        tall:level === "lett"
+          ? ["Plassverdi","Talloppdeling","Avrunding","Desimaltall","Sammenligne tall"]
+          : level === "medium"
+            ? ["Addisjon","Subtraksjon","Multiplikasjon","Divisjon","Avrunding"]
+            : ["Negative tall","Regnerekkefølge og potenser","Kvadratrøtter","Parenteser","Desimaltall"],
         brok:["Brøk av mengder","Gange brøk med helt tall","Gange brøker","Dele brøker"],
         desimal:["Plassverdi","Regning med desimaltall"],
         prosent:["Beregning av prosent"],
