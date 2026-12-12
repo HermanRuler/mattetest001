@@ -242,6 +242,71 @@
       background: #f3f6f4; border-left: 4px solid var(--green);
       border-radius: 8px; color: var(--ink); font-family: Georgia, serif; font-size: 20px;
     }
+    .fraction-lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .fraction-picture {
+      min-height: 150px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #f7faf8;
+      text-align: center;
+    }
+    .fraction-picture strong {
+      display: block;
+      margin-top: 10px;
+      color: var(--green-dark);
+    }
+    .fraction-pizza {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto;
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #fff 0 5px, transparent 6px),
+        repeating-conic-gradient(from -18deg, var(--yellow) 0 72deg, #fff 72deg 144deg);
+    }
+    .fraction-pizza.three-fourths {
+      background:
+        radial-gradient(circle, #fff 0 5px, transparent 6px),
+        conic-gradient(var(--yellow) 0 270deg, #fff 270deg 360deg);
+    }
+    .fraction-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      max-width: 150px;
+      height: 32px;
+      margin: 36px auto 36px;
+    }
+    .fraction-bars span {
+      border: 2px solid var(--green);
+      border-radius: 5px;
+      background: #fff;
+    }
+    .fraction-bars span:first-child,
+    .fraction-bars span:nth-child(2),
+    .fraction-bars span:nth-child(3) {
+      background: var(--green-soft);
+    }
+    .fraction-reciprocal {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 104px;
+      font-family: Georgia, serif;
+      font-size: 24px;
+    }
+    .fraction-reciprocal .arrow {
+      color: var(--yellow);
+      font-size: 30px;
+    }
 
     .filters { display: none; gap: 8px; margin-bottom: 18px; }
     .filter {
@@ -344,6 +409,7 @@
       .quiz-controls .primary { margin-left: 0; }
       .grade-control { justify-content: space-between; }
       .answers { grid-template-columns: 1fr; }
+      .fraction-lesson-grid { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: 1fr; }
       .teacher-grid { grid-template-columns: 1fr 1fr; }
       .teacher-table { overflow-x: auto; }
@@ -524,9 +590,34 @@
         <h3>Teller og nevner</h3>
         <p>Brøken a/b beskriver en helhet delt i b like store deler, der a av delene er valgt. Nevneren kan ikke være null. Brøker som 1/2 og 2/4 har samme verdi fordi både teller og nevner er ganget med det samme tallet.</p>
         <code>1/2 = 2/4 = 4/8<br>6/8 = 3/4 (forkort med 2)</code>
+        <div class="fraction-lesson-grid" aria-label="Illustrasjoner av brøk">
+          <div class="fraction-picture">
+            <div class="fraction-pizza three-fourths" role="img" aria-label="En sirkel der tre av fire deler er gule"></div>
+            <strong>3/4 er fargelagt</strong>
+          </div>
+          <div class="fraction-picture">
+            <div class="fraction-bars" role="img" aria-label="Tre av fire like lange deler er fargelagte">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <strong>3 av 4 er like mye</strong>
+          </div>
+          <div class="fraction-picture">
+            <div class="fraction-reciprocal" role="img" aria-label="Brøken to tredjedeler snus til tre halvdele"><span>2/3</span><span class="arrow">→</span><span>3/2</span></div>
+            <strong>Den omvendte brøken</strong>
+          </div>
+        </div>
         <h3>Legge sammen og trekke fra</h3>
         <p>Brøker må ha samme nevner før tellerne kan legges sammen eller trekkes fra. Finn en felles nevner ved å utvide brøkene.</p>
         <code>1/3 + 1/4 = 4/12 + 3/12 = 7/12</code>
+        <h3>Gange brøker</h3>
+        <p>Når du ganger to brøker, ganger du teller med teller og nevner med nevner. Forkort svaret hvis det er mulig.</p>
+        <code>2/3 · 3/4 = (2 · 3)/(3 · 4) = 6/12 = 1/2</code>
+        <p>Du kan også gange en brøk med et helt tall: gangenummeret ganges inn i telleren.</p>
+        <code>3 · 2/5 = 6/5 = 1 1/5</code>
+        <h3>Dele brøker</h3>
+        <p>Å dele med en brøk er det samme som å gange med den omvendte brøken. Snu brøken til høyre, endre divisjonstegnet til multiplikasjon, og regn videre.</p>
+        <code>2/3 ÷ 4/5 = 2/3 · 5/4 = 10/12 = 5/6</code>
+        <p>Kontroll: svaret ganget med divisor skal gi dividend. Her er 5/6 · 4/5 = 20/30 = 2/3.</p>
         <h3>Brøk av en mengde</h3>
         <p>For å finne en brøkdel av et tall deler du først på nevneren og ganger deretter med telleren.</p>
         <code>3/5 av 20 = (20 ÷ 5) · 3 = 4 · 3 = 12</code>
@@ -747,6 +838,33 @@
       const shuffled = options.slice(shift).concat(options.slice(0, shift));
       return { q:text, a:shuffled, c:shuffled.indexOf(correct) };
     }
+    function gcd(a, b) {
+      a = Math.abs(a);
+      b = Math.abs(b);
+      while (b) [a, b] = [b, a % b];
+      return a || 1;
+    }
+    function fractionString(numerator, denominator) {
+      const divisor = gcd(numerator, denominator);
+      numerator /= divisor;
+      denominator /= divisor;
+      if (denominator === 1) return String(numerator);
+      if (denominator === -1) return String(-numerator);
+      if (denominator < 0) return `${-numerator}/${-denominator}`;
+      return `${numerator}/${denominator}`;
+    }
+    function fractionQuestion(text, numerator, denominator, seed) {
+      const correct = fractionString(numerator, denominator);
+      const options = [
+        correct,
+        fractionString(numerator + denominator, denominator),
+        fractionString(numerator, denominator + 1),
+        fractionString(numerator + 1, denominator)
+      ];
+      const shift = seed % options.length;
+      const shuffled = options.slice(shift).concat(options.slice(0, shift));
+      return { q:text, a:[...new Set(shuffled)], c:[...new Set(shuffled)].indexOf(correct) };
+    }
     function generatedQuestion(topic, level, index) {
       const tier = level === "lett" ? 1 : level === "medium" ? 2 : 3;
       const n = index + 1;
@@ -763,6 +881,22 @@
         return numericQuestion(`Regn ut ${a} · ${b} + ${tier}.`, a*b+tier, n);
       }
       if (topic === "brok") {
+        if (n % 4 === 0) {
+          const denominatorA = 2 + n % 5, numeratorA = 1 + n % denominatorA;
+          const denominatorB = 2 + (n + tier) % 5, numeratorB = 1 + n % denominatorB;
+          const dividendNumerator = numeratorA * denominatorB;
+          const dividendDenominator = denominatorA * numeratorB;
+          return fractionQuestion(`Regn ut ${numeratorA}/${denominatorA} ÷ ${numeratorB}/${denominatorB}.`, dividendNumerator, dividendDenominator, n);
+        }
+        if (n % 4 === 3) {
+          const denominatorA = 2 + n % 5, numeratorA = 1 + n % denominatorA;
+          const denominatorB = 2 + (n + tier) % 5, numeratorB = 1 + n % denominatorB;
+          return fractionQuestion(`Regn ut ${numeratorA}/${denominatorA} · ${numeratorB}/${denominatorB}.`, numeratorA*numeratorB, denominatorA*denominatorB, n);
+        }
+        if (n % 4 === 2) {
+          const denominator = 2 + tier + n % (5+tier), numerator = 1 + n % (denominator-1);
+          return fractionQuestion(`Regn ut ${tier+1} · ${numerator}/${denominator}.`, (tier+1)*numerator, denominator, n);
+        }
         const denominator = 2 + tier + n % (5+tier), numerator = 1 + n % (denominator-1), multiplier = 2 + n;
         return numericQuestion(`Hvor mye er ${numerator}/${denominator} av ${denominator*multiplier}?`, numerator*multiplier, n);
       }
@@ -823,7 +957,7 @@
       const areas = {
         regning:["Addisjon","Subtraksjon","Multiplikasjon"],
         tall:["Potenser","Regneoperasjoner"],
-        brok:["Brøk av mengder","Brøkforståelse"],
+        brok:["Brøk av mengder","Gange brøk med helt tall","Gange brøker","Dele brøker"],
         desimal:["Plassverdi","Regning med desimaltall"],
         prosent:["Beregning av prosent"],
         maling:["Omregning av måleenheter"],
