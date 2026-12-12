@@ -272,6 +272,25 @@
       letter-spacing: .05em;
       text-transform: uppercase;
     }
+    .geometry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .geometry-figure {
+      min-width: 0;
+      margin: 0;
+      padding: 16px;
+      border: 1px solid #dce8df;
+      border-radius: 12px;
+      background: #f8faf8;
+    }
+    .geometry-figure svg { display: block; width: 100%; height: auto; }
+    .geometry-figure svg text { fill: var(--ink); font-family: inherit; font-size: 14px; }
+    .geometry-figure svg .ruler-labels text { font-size: 11px; }
+    .geometry-figure figcaption { margin-top: 10px; color: #4f5a6a; font-size: 14px; line-height: 1.6; }
+    .geometry-figure figcaption strong { display: block; margin-bottom: 4px; color: var(--green-dark); }
     .math-fraction {
       display: inline-grid;
       grid-template-rows: auto 2px auto;
@@ -480,6 +499,7 @@
       .grade-control { justify-content: space-between; }
       .answers { grid-template-columns: 1fr; }
       .fraction-lesson-grid { grid-template-columns: 1fr; }
+      .geometry-grid { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: 1fr; }
       .teacher-grid { grid-template-columns: 1fr 1fr; }
       .teacher-table { overflow-x: auto; }
@@ -934,16 +954,100 @@ tiere:    6  → rund opp
         <p>60 sekunder er ett minutt, og 60 minutter er én time. Målinger kan være litt unøyaktige, så skriv ikke flere desimaler enn målingen gir grunnlag for.</p>
         <p>Ta alltid med enhet i svaret: 250 cm er en lengde, mens 250 alene ikke forteller hva som er målt.</p>` },
       geometri: { short:"Geometri", icon:"△", title:"Geometri og måling", intro:"Undersøk figurer, vinkler, omkrets, areal og rom.", lesson:`
-        <h3>Figurer og vinkler</h3>
-        <p>En trekant har tre sider og vinklene i en trekant til sammen er 180°. En rett vinkel er 90°, en spiss vinkel er mindre enn 90°, og en stump vinkel er større enn 90° men mindre enn 180°.</p>
-        <code>To vinkler i en trekant er 50° og 60°.<br>Den siste vinkelen er 180° − 50° − 60° = 70°.</code>
+        <h3>Vinkler og trekanter</h3>
+        <p>En spiss vinkel er mindre enn 90°, en rett vinkel er 90°, og en stump vinkel er større enn 90° men mindre enn 180°. Vinklene i en trekant er alltid 180° til sammen.</p>
+        <div class="geometry-grid">
+          <figure class="geometry-figure">
+            <svg viewBox="0 0 360 130" role="img" aria-labelledby="angle-types-title angle-types-desc">
+              <title id="angle-types-title">Spiss, rett og stump vinkel</title>
+              <desc id="angle-types-desc">Tegninger av vinklene 45, 90 og 120 grader.</desc>
+              <g fill="none" stroke="#1f7a5c" stroke-width="4" stroke-linecap="round">
+                <path d="M35 100 H105 M35 100 L85 50"/>
+                <path d="M145 100 H215 M145 100 V30"/>
+                <path d="M255 100 H335 M255 100 L215 30"/>
+                <path d="M145 82 H163 V100"/>
+              </g>
+              <g text-anchor="middle" font-weight="700">
+                <text x="65" y="122">45°</text>
+                <text x="180" y="122">90°</text>
+                <text x="290" y="122">120°</text>
+              </g>
+            </svg>
+            <figcaption><strong>Tre typer vinkler</strong>Den lille firkanten markerer den rette vinkelen.</figcaption>
+          </figure>
+          <figure class="geometry-figure">
+            <svg viewBox="0 0 300 220" role="img" aria-labelledby="triangle-title triangle-desc">
+              <title id="triangle-title">Trekant med vinklene 50, 60 og 70 grader</title>
+              <desc id="triangle-desc">De tre vinklene i trekanten er markert og blir til sammen 180 grader.</desc>
+              <path d="M30 190 L270 190 L172 20 Z" fill="#eaf4ef" stroke="#1f7a5c" stroke-width="4" stroke-linejoin="round"/>
+              <g fill="#172033" font-size="15" font-weight="700">
+                <text x="45" y="170">50°</text>
+                <text x="235" y="170">60°</text>
+                <text x="160" y="55">70°</text>
+              </g>
+            </svg>
+            <figcaption><strong>Vinkelsum i en trekant</strong>50° + 60° + 70° = 180°.</figcaption>
+          </figure>
+        </div>
         <h3>Omkrets og areal</h3>
-        <p>Omkrets er den samlede lengden rundt en figur. Areal måler hvor stor flaten inni figuren er. Rektangelets areal er lengde ganger bredde; omkretsen er summen av alle sidene.</p>
-        <code>Rektangel med lengde 8 cm og bredde 3 cm:<br>A = 8 · 3 = 24 cm²<br>O = 8 + 3 + 8 + 3 = 22 cm</code>
-        <h3>Volum</h3>
-        <p>Volum måler hvor mye plass en romfigur tar. For en rett boks ganger du lengde, bredde og høyde. Volum oppgis i kubikkenheter, som cm³.</p>
-        <code>Boks: 4 cm · 3 cm · 2 cm = 24 cm³</code>
-        <p>Husk forskjellen: omkrets bruker lengdeenheter, areal bruker kvadratenheter, og volum bruker kubikkenheter.</p>` },
+        <p>Omkrets er lengden rundt en figur. Areal er størrelsen på flaten inni. Rutenettet viser at et rektangel på 8 cm ganger 3 cm dekker 24 ruter på 1 cm².</p>
+        <div class="geometry-grid">
+          <figure class="geometry-figure">
+            <svg viewBox="0 0 340 190" role="img" aria-labelledby="rectangle-title rectangle-desc">
+              <title id="rectangle-title">Rektangel med lengde 8 centimeter og bredde 3 centimeter</title>
+              <desc id="rectangle-desc">Et rutenett med 8 kolonner og 3 rader viser arealet på 24 kvadratcentimeter.</desc>
+              <defs>
+                <pattern id="area-grid" width="28" height="32" patternUnits="userSpaceOnUse">
+                  <path d="M28 0H0V32" fill="none" stroke="#8eb9a3" stroke-width="1.5"/>
+                </pattern>
+              </defs>
+              <rect x="58" y="30" width="224" height="96" fill="#eaf4ef"/>
+              <rect x="58" y="30" width="224" height="96" fill="url(#area-grid)" stroke="#1f7a5c" stroke-width="3"/>
+              <text x="154" y="153" text-anchor="middle" font-weight="700">8 cm</text>
+              <text x="34" y="84" text-anchor="middle" font-weight="700">3 cm</text>
+            </svg>
+            <figcaption><strong>Rektangelets areal og omkrets</strong>A = 8 · 3 = 24 cm². O = 2 · (8 + 3) = 22 cm.</figcaption>
+          </figure>
+          <figure class="geometry-figure">
+            <svg viewBox="0 0 340 190" role="img" aria-labelledby="cuboid-title cuboid-desc">
+              <title id="cuboid-title">Rektangulær boks med mål 4, 3 og 2 centimeter</title>
+              <desc id="cuboid-desc">En romfigur med lengde 4 centimeter, bredde 3 centimeter og høyde 2 centimeter.</desc>
+              <path d="M55 62 L91 38 H231 L195 62 Z" fill="#d8e9df" stroke="#1f7a5c" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M195 62 L231 38 V118 L195 144 Z" fill="#bad6c5" stroke="#1f7a5c" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M55 62 H195 V144 H55 Z" fill="#eaf4ef" stroke="#1f7a5c" stroke-width="3" stroke-linejoin="round"/>
+              <g font-weight="700">
+                <text x="115" y="167" text-anchor="middle">4 cm</text>
+                <text x="205" y="109">2 cm</text>
+                <text x="248" y="54">3 cm</text>
+              </g>
+            </svg>
+            <figcaption><strong>Volum i en rett boks</strong>V = lengde · bredde · høyde = 4 · 3 · 2 = 24 cm³.</figcaption>
+          </figure>
+        </div>
+        <h3>Måleenheter og omregning</h3>
+        <p>Når vi går fra meter til centimeter, ganger vi med 100. Figuren viser at én meter består av 100 centimeter.</p>
+        <figure class="geometry-figure">
+          <svg viewBox="0 0 360 125" role="img" aria-labelledby="ruler-title ruler-desc">
+            <title id="ruler-title">Målebånd fra null til hundre centimeter</title>
+            <desc id="ruler-desc">En meterstrek delt inn i ti like deler, hver del er ti centimeter.</desc>
+            <text x="180" y="22" text-anchor="middle" font-weight="700">1 m = 100 cm</text>
+            <path d="M30 45 H310" stroke="#1f7a5c" stroke-width="4"/>
+            <g stroke="#1f7a5c" stroke-width="2">
+              <path d="M30 42 V76 M58 50 V76 M86 50 V76 M114 50 V76 M142 50 V76 M170 50 V76 M198 50 V76 M226 50 V76 M254 50 V76 M282 50 V76 M310 42 V76"/>
+            </g>
+            <g class="ruler-labels" text-anchor="middle">
+              <text x="30" y="96">0</text><text x="58" y="96">10</text>
+              <text x="86" y="96">20</text><text x="114" y="96">30</text>
+              <text x="142" y="96">40</text><text x="170" y="96">50</text>
+              <text x="198" y="96">60</text><text x="226" y="96">70</text>
+              <text x="254" y="96">80</text><text x="282" y="96">90</text>
+              <text x="310" y="96">100 cm</text>
+            </g>
+          </svg>
+          <figcaption><strong>Fra meter til centimeter</strong>2,5 m = 2,5 · 100 cm = 250 cm. Gå alltid fra målet og enheten du har, til enheten du trenger.</figcaption>
+        </figure>
+        <h3>Velg riktig enhet</h3>
+        <p>Omkrets måles i lengdeenheter (cm), areal i kvadratenheter (cm²) og volum i kubikkenheter (cm³). Ta alltid med enheten i svaret.</p>` },
       statistikk: { short:"Statistikk", icon:"▥", title:"Statistikk og data", intro:"Samle, vise og tolke data med tabeller og sentralmål.", lesson:`
         <h3>Samle og vise data</h3>
         <p>Statistikk hjelper oss å beskrive og sammenligne data. En tabell organiserer verdier, et stolpediagram sammenligner kategorier, og et linjediagram passer ofte når du vil vise endring over tid. Se alltid på overskrift, akser og enheter.</p>
