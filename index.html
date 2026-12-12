@@ -1,107 +1,930 @@
 <!DOCTYPE html>
 <html lang="no">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trigonometri på én figur - Korrigert Tidsakse & Full Styring</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matteverket – lær matematikk</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #667085;
+      --paper: #fbfaf7;
+      --white: #ffffff;
+      --line: #e5e7eb;
+      --green: #1f7a5c;
+      --green-dark: #155d46;
+      --green-soft: #eaf4ef;
+      --yellow: #f5b942;
+      --blue: #3d68dd;
+      --red: #d95d62;
+      --shadow: 0 12px 38px rgba(23, 32, 51, 0.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+
+    header {
+      height: 76px;
+      background: rgba(251, 250, 247, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav {
+      max-width: 1180px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 20px;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--ink);
+      color: var(--yellow);
+      font-family: Georgia, serif;
+      font-size: 23px;
+    }
+    nav { display: flex; align-items: center; gap: 6px; }
+    .nav-link {
+      border: 0;
+      background: transparent;
+      color: #4b5565;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .nav-link.active, .nav-link:hover { color: var(--green-dark); background: var(--green-soft); }
+    .login-btn, .profile-btn {
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 10px;
+      height: 42px;
+      padding: 0 16px;
+      font-weight: 800;
+      margin-left: 8px;
+    }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 38px 24px 70px; }
+    .view { display: none; }
+    .view.active { display: block; animation: appear .28s ease; }
+    @keyframes appear { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+
+    .hero {
+      min-height: 440px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #eef5f0;
+      border: 1px solid #dde9e2;
+    }
+    .hero-copy { padding: 58px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green-dark);
+      font-weight: 850;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 3px; background: var(--yellow); border-radius: 2px; }
+    .hero h1 { max-width: 590px; margin: 18px 0 16px; font-size: clamp(42px, 6vw, 70px); line-height: .98; letter-spacing: -.05em; }
+    .hero h1 em { color: var(--green); font-style: normal; }
+    .hero-copy > p { max-width: 530px; color: var(--muted); font-size: 18px; line-height: 1.65; }
+    .hero-actions { display: flex; gap: 12px; margin-top: 28px; }
+    .primary, .secondary {
+      min-height: 48px;
+      border-radius: 11px;
+      padding: 0 18px;
+      font-weight: 850;
+      border: 1px solid transparent;
+    }
+    .primary { background: var(--green); color: white; }
+    .primary:hover { background: var(--green-dark); }
+    .secondary { background: var(--white); color: var(--ink); border-color: var(--line); }
+    .hero-art {
+      height: 100%;
+      min-height: 440px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 72% 25%, rgba(245,185,66,.38) 0 8%, transparent 8.5%),
+        linear-gradient(135deg, transparent 0 62%, rgba(31,122,92,.08) 62%);
+    }
+    .formula-card {
+      width: 330px;
+      height: 330px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--white);
+      border: 1px solid #d8e3dc;
+      box-shadow: 0 24px 60px rgba(31,122,92,.13);
+      position: relative;
+    }
+    .formula-card::before, .formula-card::after {
+      content: "";
+      position: absolute;
+      border: 1px solid #b9cdbf;
+      border-radius: 50%;
+    }
+    .formula-card::before { inset: 24px; }
+    .formula-card::after { inset: 52px; }
+    .formula {
+      position: relative;
+      z-index: 2;
+      font-family: Georgia, serif;
+      font-size: 54px;
+      color: var(--ink);
+    }
+    .orbit-label {
+      position: absolute;
+      z-index: 3;
+      background: var(--yellow);
+      border: 4px solid #eef5f0;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      box-shadow: var(--shadow);
+    }
+    .orbit-label.one { top: 38px; right: 50px; }
+    .orbit-label.two { bottom: 52px; left: 28px; background: var(--white); color: var(--green); }
+
+    .section-heading { display: flex; align-items: end; justify-content: space-between; margin: 46px 0 18px; }
+    .section-heading h2 { margin: 6px 0 0; font-size: 32px; letter-spacing: -.03em; }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .grade-control { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; font-weight: 800; }
+    .grade-control select {
+      min-width: 130px; height: 44px; padding: 0 34px 0 12px;
+      border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink);
+      font-weight: 800;
+    }
+    .page-grade { margin: -8px 0 18px; }
+    .quiz-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .quiz-controls .primary { margin-left: auto; }
+    .test-result { margin-top: 22px; padding: 16px; border-radius: 12px; background: var(--green-soft); color: var(--green-dark); }
+    .topic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .topic-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      min-height: 174px;
+      text-align: left;
+      transition: .18s ease;
+    }
+    .topic-card:hover { transform: translateY(-3px); border-color: #b9cdbf; box-shadow: var(--shadow); }
+    .topic-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: grid; place-items: center;
+      background: var(--green-soft); color: var(--green);
+      font-family: Georgia, serif; font-size: 23px; font-weight: 800;
+      margin-bottom: 22px;
+    }
+    .topic-card h3 { margin: 0 0 7px; font-size: 17px; }
+    .topic-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+    .page-title { margin: 8px 0 24px; }
+    .page-title h1 { margin: 8px 0 8px; font-size: 42px; letter-spacing: -.04em; }
+    .page-title p { margin: 0; color: var(--muted); }
+    .topic-layout { display: grid; grid-template-columns: 250px 1fr; gap: 20px; }
+    .topic-menu, .lesson, .quiz-panel, .stat-card, .teacher-table, .login-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+    }
+    .topic-menu { padding: 10px; height: fit-content; position: sticky; top: 96px; }
+    .topic-menu button {
+      width: 100%; text-align: left; border: 0; background: transparent;
+      padding: 12px 12px; border-radius: 10px; color: #556070; font-weight: 750;
+    }
+    .topic-menu button.active { background: var(--green-soft); color: var(--green-dark); }
+    .lesson { padding: 32px; min-height: 480px; }
+    .lesson h2 { margin-top: 0; font-size: 30px; }
+    .lesson h3 { margin: 28px 0 8px; }
+    .lesson p, .lesson li { color: #4f5a6a; line-height: 1.72; }
+    .lesson code {
+      display: block; padding: 18px 20px; margin: 14px 0;
+      background: #f3f6f4; border-left: 4px solid var(--green);
+      border-radius: 8px; color: var(--ink); font-family: Georgia, serif; font-size: 20px;
+    }
+
+    .filters { display: none; gap: 8px; margin-bottom: 18px; }
+    .filter {
+      border: 1px solid var(--line); background: var(--white); color: #596274;
+      border-radius: 999px; padding: 9px 13px; font-weight: 800;
+    }
+    .filter.active { background: var(--ink); color: white; border-color: var(--ink); }
+    .quiz-layout { display: grid; grid-template-columns: 1fr 260px; gap: 20px; }
+    .quiz-panel { padding: 30px; min-height: 390px; }
+    .quiz-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; }
+    .progress { height: 7px; background: #edf0ed; border-radius: 999px; margin: 14px 0 26px; overflow: hidden; }
+    .progress > div { height: 100%; width: 0; background: var(--green); transition: width .25s; }
+    .question { font-size: 24px; margin: 0 0 22px; }
+    .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .answer {
+      min-height: 54px; text-align: left; border: 1px solid var(--line); background: var(--white);
+      border-radius: 11px; padding: 10px 14px; font-weight: 800;
+    }
+    .answer:hover { border-color: var(--green); }
+    .answer.selected { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(61,104,221,.12); }
+    .answer.correct { background: var(--green-soft); border-color: var(--green); color: var(--green-dark); }
+    .answer.wrong { background: #fff0f0; border-color: var(--red); color: #9e3e43; }
+    .answer-feedback { min-height: 24px; margin: 14px 0 0; font-weight: 750; }
+    .test-result ul, .answer-review { color: #4f5a6a; line-height: 1.65; }
+    .answer-review li { margin: 7px 0; }
+    .answer-review strong { color: var(--ink); }
+    .answer-result-correct { color: var(--green-dark); font-weight: 850; }
+    .answer-result-wrong { color: #9e3e43; font-weight: 750; }
+    .answer-actions { margin-top: 16px; }
+    .quiz-side { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; background: #f3f7f4; height: fit-content; }
+    .big-score { font-size: 44px; font-weight: 900; color: var(--green); }
+    .quiz-check, .quiz-next { width: 100%; }
+    .quiz-check { margin-top: 18px; }
+    .quiz-next { margin-top: 8px; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .stat-card { padding: 24px; }
+    .stat-card span { color: var(--muted); font-size: 14px; }
+    .stat-card strong { display: block; margin-top: 8px; font-size: 34px; }
+    .chart-card { margin-top: 16px; background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .bars { height: 210px; display: flex; align-items: end; gap: 10px; border-bottom: 1px solid var(--line); padding-top: 20px; }
+    .bar-wrap { flex: 1; height: 100%; display: flex; align-items: end; justify-content: center; }
+    .bar { width: min(54px, 70%); background: var(--green); border-radius: 8px 8px 0 0; min-height: 4px; position: relative; }
+    .bar span { position: absolute; top: -23px; left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 800; }
+    .bar-labels { display: grid; grid-template-columns: repeat(6, 1fr); text-align: center; color: var(--muted); font-size: 12px; padding-top: 10px; }
+
+    .teacher-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .teacher-table { grid-column: 1 / -1; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 16px 18px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+    td { font-size: 14px; }
+    .tag { display: inline-block; border-radius: 999px; padding: 5px 8px; font-size: 12px; font-weight: 850; background: var(--green-soft); color: var(--green-dark); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100; background: rgba(23,32,51,.42);
+      display: grid; place-items: center; padding: 20px;
+    }
+    .login-card { width: min(420px, 100%); padding: 28px; box-shadow: 0 20px 70px rgba(23,32,51,.22); }
+    .login-card h2 { margin: 4px 0 8px; }
+    .login-card p { color: var(--muted); line-height: 1.5; }
+    .field { margin-top: 16px; }
+    .field label { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 850; }
+    .field input, .field select { width: 100%; height: 48px; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; background: white; }
+    .login-actions { display: flex; gap: 8px; margin-top: 20px; }
+    .login-actions button { flex: 1; }
+    .privacy-note { margin-top: 14px; padding: 10px 12px; border-radius: 8px; background: var(--green-soft); color: var(--green-dark); font-size: 12px; }
+    footer { border-top: 1px solid var(--line); padding: 22px 24px; color: var(--muted); font-size: 13px; text-align: center; }
+    footer a { color: var(--green-dark); font-weight: 750; }
+
+    @media (max-width: 900px) {
+      header { height: auto; }
+      .nav { min-height: 76px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+      nav { order: 3; width: 100%; overflow-x: auto; padding-top: 4px; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { padding: 42px 30px; }
+      .hero-art { min-height: 330px; }
+      .topic-grid { grid-template-columns: repeat(2, 1fr); }
+      .topic-layout { grid-template-columns: 1fr; }
+      .topic-menu { position: static; display: flex; overflow-x: auto; }
+      .topic-menu button { white-space: nowrap; }
+      .quiz-layout { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr 1fr; }
+      .teacher-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      main { padding: 20px 14px 50px; }
+      .nav { padding-left: 14px; padding-right: 14px; }
+      .brand span:last-child { display: none; }
+      .nav-link { padding: 9px 8px; font-size: 13px; }
+      .hero-copy { padding: 34px 22px; }
+      .hero h1 { font-size: 44px; }
+      .hero-actions { flex-direction: column; }
+      .hero-art { min-height: 300px; }
+      .formula-card { width: 250px; height: 250px; }
+      .formula { font-size: 42px; }
+      .topic-grid { grid-template-columns: 1fr; }
+      .section-heading { align-items: start; flex-direction: column; gap: 8px; }
+      .quiz-controls { align-items: stretch; flex-direction: column; }
+      .quiz-controls .primary { margin-left: 0; }
+      .grade-control { justify-content: space-between; }
+      .answers { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .teacher-grid { grid-template-columns: 1fr 1fr; }
+      .teacher-table { overflow-x: auto; }
+      table { min-width: 620px; }
+      .page-title h1 { font-size: 34px; }
+    }
+  </style>
 </head>
 <body>
-
-    <header>
-        <h1>Trigonometri på én figur</h1>
-        <p>Be safe. Have fun. v005</p>
-    </header>
-
-    <div class="container">
-        <canvas id="trigCanvas" width="1820" height="800"></canvas>
-
-        <div class="stats">
-            <div class="stat-card">
-                <div class="stat-label">Vinkel (θ)</div>
-                <div id="val-angle" class="stat-value">0° / 0.000 rad</div>
-            </div>
-            <div class="stat-card pi">
-                <div class="stat-label">Eksakt vinkel</div>
-                <div id="val-exact" class="stat-value">-</div>
-            </div>
-            <div class="stat-card sin">
-                <div class="stat-label">Sinus</div>
-                <div id="val-sin" class="stat-value">0.000</div>
-            </div>
-            <div class="stat-card cos">
-                <div class="stat-label">Cosinus</div>
-                <div id="val-cos" class="stat-value">1.000</div>
-            </div>
-            <div class="stat-card tan">
-                <div class="stat-label">Tangens</div>
-                <div id="val-tan" class="stat-value">0.000</div>
-            </div>
-        </div>
-
-        <div class="controls">
-            <div class="row">
-                <div class="btn-group">
-                    <button id="btn-play">Pause</button>
-                    <button id="btn-reset">Nullstill</button>
-                </div>
-
-                <div class="control-item">
-                    <label for="input-turns">Antall runder:</label>
-                    <input type="number" id="input-turns" min="1" max="1000" step="1" value="2">
-                </div>
-                
-                <div class="control-item" style="border: none; background: transparent; padding: 0;">
-                    <label class="checkbox-container">
-                        <input type="checkbox" id="chk-pi-pause">
-                        Pause ved eksakte π-verdier
-                    </label>
-                    <input type="number" id="input-pause-sec" min="0.5" max="10" step="0.5" value="1.0" style="width: 50px; margin-left: 10px; padding: 4px 6px;">
-                    <span style="font-size: 0.85rem; color: var(--text-muted); margin-left: 4px;">sek</span>
-                </div>
-            </div>
-
-            <div class="row" style="background-color: #0f172a; padding: 10px 15px; border-radius: 8px; border: 1px solid #334155;">
-                <span style="font-size: 0.85rem; color: var(--text-muted); min-width: 100px;">Vis grafer:</span>
-                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                    <label class="checkbox-container" style="color: var(--color-sin);">
-                        <input type="checkbox" id="chk-show-sin" checked> Sinus
-                    </label>
-                    <label class="checkbox-container" style="color: var(--color-cos);">
-                        <input type="checkbox" id="chk-show-cos" checked> Cosinus
-                    </label>
-                    <label class="checkbox-container" style="color: var(--color-tan);">
-                        <input type="checkbox" id="chk-show-tan" checked> Tangens
-                    </label>
-                </div>
-            </div>
-
-            <div class="control-grid">
-                <div class="control-item">
-                    <label for="slider-speed">Rotasjonsfart:</label>
-                    <input type="range" id="slider-speed" min="0" max="0.05" step="0.0005" value="0.0075">
-                </div>
-                
-                <div class="control-item">
-                    <label for="slider-angle">Skyveknapp:</label>
-                    <input type="range" id="slider-angle" min="0" max="360" step="1" value="0">
-                </div>
-            </div>
-
-            <div class="control-grid">
-                <div class="control-item">
-                    <label for="input-deg">Manuelt (°):</label>
-                    <input type="number" id="input-deg" min="0" max="360" step="1" value="0" style="flex: 1;">
-                </div>
-                
-                <div class="control-item">
-                    <label for="input-rad">Manuelt (rad):</label>
-                    <input type="number" id="input-rad" min="0" max="6.283" step="0.001" value="0.000" style="flex: 1;">
-                </div>
-            </div>
-        </div>
+  <header>
+    <div class="nav">
+      <button class="brand" data-view="home" aria-label="Gå til forsiden">
+        <span class="brand-mark">∑</span><span>Matteverket</span>
+      </button>
+      <nav aria-label="Hovedmeny">
+        <button class="nav-link active" data-view="home">Forside</button>
+        <button class="nav-link" data-view="topics">Tema</button>
+        <button class="nav-link" data-view="quiz">Oppgaver</button>
+        <button class="nav-link" data-view="scores">Mine poeng</button>
+        <button class="nav-link" data-view="teacher">For lærere</button>
+      </nav>
+      <button class="login-btn" id="loginButton">Logg inn</button>
     </div>
+  </header>
 
-    <script src="script.js"></script>
+  <main>
+    <section id="home" class="view active">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow" id="homeEyebrow">Matematikk 1.–10. trinn</span>
+          <h1>Utforsk. Forstå. <em>Mestre.</em></h1>
+          <p>Velg trinn, utforsk temaene som passer nivået ditt, og lær med forklaringer, øving og tester.</p>
+          <div class="hero-actions">
+            <button class="primary" data-view="topics">Utforsk tema</button>
+            <button class="secondary" data-view="quiz">Start en økt</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="formula-card"><div class="formula">a² + b²</div></div>
+          <div class="orbit-label one">π</div>
+          <div class="orbit-label two">x</div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div><span class="eyebrow">Velg ditt tema</span><h2>Tema for ditt trinn</h2></div>
+        <label class="grade-control">Trinn
+          <select id="homeGrade" aria-label="Velg trinn"></select>
+        </label>
+      </div>
+      <div class="topic-grid" id="homeTopics"></div>
+    </section>
+
+    <section id="topics" class="view">
+      <div class="page-title"><span class="eyebrow">Selvstudie</span><h1>Matematikktema</h1><p id="topicDescription">Korte forklaringer, eksempler og viktige begreper.</p></div>
+      <label class="grade-control page-grade">Trinn
+        <select id="topicsGrade" aria-label="Velg trinn"></select>
+      </label>
+      <div class="topic-layout">
+        <aside class="topic-menu" id="topicMenu"></aside>
+        <article class="lesson" id="lesson"></article>
+      </div>
+    </section>
+
+    <section id="quiz" class="view">
+      <div class="page-title"><span class="eyebrow">Øv og lær</span><h1>Oppgaver og tester</h1><p>Velg trinn, tema og nivå. Hvert nivå har 20 oppgaver per tema. I øving sjekker du hvert svar; i test får du fasit etter siste oppgave.</p></div>
+      <div class="quiz-controls">
+        <label class="grade-control">Trinn
+          <select id="quizGrade" aria-label="Velg trinn for oppgaver"></select>
+        </label>
+        <label class="grade-control">Tema
+          <select id="quizTopicSelect" aria-label="Velg tema"></select>
+        </label>
+        <label class="grade-control">Nivå
+          <select id="quizLevelSelect" aria-label="Velg vanskelighetsnivå">
+            <option value="lett">Lett</option><option value="medium">Middels</option><option value="vanskelig">Vanskelig</option>
+          </select>
+        </label>
+        <button class="primary" id="startTest">Start test · 20 oppgaver</button>
+      </div>
+      <div class="filters" id="quizFilters"></div>
+      <div class="quiz-layout">
+        <div class="quiz-panel" id="quizPanel"></div>
+        <aside class="quiz-side">
+          <span class="eyebrow">Denne økten</span>
+          <div class="big-score" id="sessionScore">0</div>
+          <p id="sessionCount">0 svar registrert</p>
+          <button class="primary quiz-check" id="checkAnswer" onclick="checkPracticeAnswer()" disabled>Sjekk svar</button>
+          <button class="primary quiz-next" id="nextQuestion">Neste oppgave</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="scores" class="view">
+      <div class="page-title"><span class="eyebrow">Din utvikling</span><h1>Oversikt over poeng</h1><p>Se hva du har øvd på og hvilke tema som trenger mer trening.</p></div>
+      <div class="stats-grid">
+        <div class="stat-card"><span>Poeng totalt</span><strong id="totalScore">0</strong></div>
+        <div class="stat-card"><span>Riktige svar</span><strong id="correctCount">0</strong></div>
+        <div class="stat-card"><span>Fullførte tema</span><strong id="completedTopics">0/6</strong></div>
+      </div>
+      <div class="chart-card">
+        <h3>Poeng per tema</h3>
+        <div class="bars" id="scoreBars"></div>
+        <div class="bar-labels" id="scoreLabels"></div>
+      </div>
+      <p class="privacy-note" id="scoreStorageNotice" role="status"></p>
+    </section>
+
+    <section id="teacher" class="view">
+      <div class="page-title"><span class="eyebrow">Læreroversikt</span><h1>Læringsoversikt</h1><p>Oversikt over tema og poeng på denne enheten. Ingen elevprofiler eller klassedata samles inn.</p></div>
+      <label class="grade-control page-grade">Trinn
+        <select id="teacherGrade" aria-label="Velg trinn for læreroversikt"></select>
+      </label>
+      <div class="teacher-grid">
+        <div class="stat-card"><span>Poeng på denne enheten</span><strong id="teacherPoints">0</strong></div>
+        <div class="stat-card"><span>Riktige svar</span><strong id="teacherCorrect">0</strong></div>
+        <div class="stat-card"><span>Tema på valgt trinn</span><strong id="teacherTopicCount">0</strong></div>
+        <div class="stat-card"><span>Fullførte tema</span><strong id="teacherCompleted">0</strong></div>
+        <div class="teacher-table">
+          <table>
+            <thead><tr><th>Tema</th><th>Poeng</th><th>Oppnåelse</th><th>Fagområde</th></tr></thead>
+            <tbody id="teacherRows"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="privacy-note">Dette er kun den lokale poengoversikten i nettleseren. Klassestatistikk krever en løsning med samtykke og tilgangsstyring; denne prototypen sender ikke data.</p>
+    </section>
+  </main>
+  <footer>
+    Temastrukturen er inspirert av Udirs læreplan i matematikk MAT01-06.
+    <a href="https://www.udir.no/lk20/mat01-06?lang=nob" target="_blank" rel="noreferrer">Se læreplanen hos Udir</a>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <form class="login-card" id="loginForm">
+      <span class="eyebrow">Personvern først</span>
+      <h2 id="loginTitle">Velkommen til Matteverket</h2>
+      <p>Velg en rolle og et øyeblikksnavn. Ingen personopplysninger sendes eller lagres.</p>
+      <div class="field">
+        <label for="nickname">Øyeblikksnavn</label>
+        <input id="nickname" maxlength="24" placeholder="F.eks. Mattemester" required>
+      </div>
+      <div class="field">
+        <label for="role">Jeg er</label>
+        <select id="role"><option value="elev">Elev</option><option value="laerer">Lærer</option></select>
+      </div>
+      <div class="login-actions">
+        <button type="button" class="secondary" id="cancelLogin">Avbryt</button>
+        <button type="submit" class="primary">Fortsett</button>
+      </div>
+      <div class="privacy-note">Poeng lagres lokalt i nettleseren. Det samles ikke inn navn, e-post eller annen identifiserbar informasjon.</div>
+    </form>
+  </div>
+
+  <script>
+    const catalog = {
+      regning: { short:"Regning", icon:"+", title:"Regning og tall", intro:"Utforsk tall, regnearter og smarte strategier for å regne.", lesson:"<h3>Regnearter</h3><p>Addisjon finner en sum, subtraksjon en differanse, multiplikasjon et produkt og divisjon en kvotient. Regn gjerne i deler og sjekk om svaret er rimelig.</p><code>28 + 17 = 28 + 10 + 7 = 45</code><p>Når flere regnearter står sammen, følger vi regnerekkefølgen: parenteser først, deretter multiplikasjon og divisjon, så addisjon og subtraksjon.</p>" },
+      tall: { short:"Tall", icon:"ℕ", title:"Tall og tallforståelse", intro:"Se hvordan tall kan representeres, sammenlignes og regnes med.", lesson:"<h3>Tallforståelse</h3><p>Plassverdisystemet gjør at sifferets plass bestemmer verdien. I tallet 3 482 er 3 tusen, 4 hundre, 8 tiere og 2 enere.</p><code>3 482 = 3 000 + 400 + 80 + 2</code><p>På ungdomstrinnet møter du også potenser og kvadratrøtter. 4² betyr 4 · 4, og √25 er 5.</p>" },
+      brok: { short:"Brøk", icon:"½", title:"Brøk", intro:"Brøk beskriver deler av en helhet og forholdet mellom mengder.", lesson:"<h3>Teller og nevner</h3><p>Nevneren viser hvor mange like deler helheten er delt i. Telleren forteller hvor mange deler vi har. Likeverdige brøker viser samme verdi.</p><code>1/2 = 2/4 = 4/8</code><p>For å legge sammen brøker med ulik nevner må du først skrive dem med felles nevner.</p>" },
+      desimal: { short:"Desimaltall", icon:"0,1", title:"Desimaltall", intro:"Bruk plassverdisystemet til å regne med tideler og hundredeler.", lesson:"<h3>Plassverdi</h3><p>Et siffer etter komma viser tideler, det neste hundredeler. Still opp desimaltall med komma under komma når du legger sammen eller trekker fra.</p><code>2,4 + 1,35 = 2,40 + 1,35 = 3,75</code>" },
+      prosent: { short:"Prosent", icon:"%", title:"Prosent og forhold", intro:"Prosent betyr hundredel og gjør det enklere å sammenligne deler av en helhet.", lesson:"<h3>Prosent som brøk og desimaltall</h3><p>Prosent betyr «per hundre». Derfor er 25 % det samme som 25/100 eller 0,25.</p><code>25 % av 80 = 0,25 · 80 = 20</code><p>Finn prosenten ved å dele delen på helheten og gange med 100.</p>" },
+      maling: { short:"Måling", icon:"↔", title:"Måling og enheter", intro:"Velg passende måleenheter og gjør om mellom dem.", lesson:"<h3>Enheter</h3><p>I metersystemet er det 10 millimeter i en centimeter, 100 centimeter i en meter og 1 000 meter i en kilometer. Tenk over om svaret skal bli større eller mindre når du bytter enhet.</p><code>2,5 m = 250 cm</code><p>Oppgi alltid enhet i praktiske svar.</p>" },
+      geometri: { short:"Geometri", icon:"△", title:"Geometri og måling", intro:"Undersøk figurer, vinkler, omkrets, areal og rom.", lesson:"<h3>Omkrets og areal</h3><p>Omkrets er lengden rundt en figur. Rektangelets omkrets er summen av alle sidene. Areal måler flaten inni figuren.</p><code>Rektangel: A = lengde · bredde<br>O = 2 · (lengde + bredde)</code><p>Husk enheter: areal oppgis i kvadratenheter, for eksempel cm².</p>" },
+      statistikk: { short:"Statistikk", icon:"▥", title:"Statistikk og data", intro:"Samle, vise og tolke data med tabeller og sentralmål.", lesson:"<h3>Gjennomsnitt, median og typetall</h3><p>Gjennomsnitt finner du ved å dele summen på antall verdier. Medianen er den midterste verdien når tallene står i rekkefølge. Typetallet forekommer oftest.</p><code>2, 4, 4, 10 → gjennomsnitt 5, median 4, typetall 4</code><p>Velg diagramtype etter hvilke data du vil vise.</p>" },
+      monster: { short:"Mønster", icon:"●", title:"Tallmønster og algebraiske mønstre", intro:"Beskriv hva som endrer seg i en tallfølge og finn en regel.", lesson:"<h3>Fra mønster til regel</h3><p>Se etter hvordan leddene endres fra gang til gang. En rekursiv regel forklarer neste steg; en direkte regel finner et vilkårlig ledd.</p><code>3, 7, 11, 15, … øker med 4<br>aₙ = 4n − 1</code><p>Du kan beskrive mønstre med ord, tegninger, tabeller og algebra.</p>" },
+      algebra: { short:"Algebra", icon:"x", title:"Algebra og ligninger", intro:"Bruk variabler til å beskrive sammenhenger og finne ukjente tall.", lesson:"<h3>Uttrykk og ligninger</h3><p>En variabel, som x, kan stå for et ukjent tall. Samle like ledd, og gjør samme operasjon på begge sider når du løser en ligning.</p><code>3x + 2 = 14<br>3x = 12<br>x = 4</code><p>Kontroller løsningen ved å sette den inn i den opprinnelige ligningen.</p>" },
+      ulikhet: { short:"Ulikheter", icon:"≤", title:"Ulikheter", intro:"Finn alle verdier som gjør en sammenligning sann.", lesson:"<h3>Løs og kontroller</h3><p>Ulikhetstegnene <, >, ≤ og ≥ viser hvilken side som har størst verdi. Løs ulikheter omtrent som ligninger. Hvis du ganger eller deler med et negativt tall, må ulikhetstegnet snus.</p><code>x + 4 ≥ 9  →  x ≥ 5</code><p>Test gjerne en verdi fra løsningsmengden og en verdi utenfor.</p>" },
+      funksjon: { short:"Funksjoner", icon:"ƒ", title:"Funksjoner og grafer", intro:"Vis hvordan en størrelse endrer seg når en annen størrelse endres.", lesson:"<h3>Funksjonsuttrykk og graf</h3><p>En funksjon knytter hver x-verdi til én y-verdi. Sammenhengen kan vises med en situasjon, tabell, graf eller et uttrykk.</p><code>f(x) = 2x + 1<br>f(3) = 2 · 3 + 1 = 7</code><p>I en lineær funksjon y = ax + b viser a stigningstallet, og b skjæringen med y-aksen.</p>" },
+      sannsynlighet: { short:"Sannsynlighet", icon:"◉", title:"Sannsynlighet", intro:"Beskriv hvor sannsynlig en hendelse er, og sammenlign mulige utfall.", lesson:"<h3>Like sannsynlige utfall</h3><p>Når alle utfall er like sannsynlige, er sannsynligheten for en hendelse antall gunstige utfall delt på antall mulige utfall.</p><code>P(hendelse) = gunstige utfall / mulige utfall</code><p>Sannsynlighet kan skrives som brøk, desimaltall eller prosent.</p>" },
+      algoritme: { short:"Algoritmer", icon:"→", title:"Algoritmer og programmering", intro:"Lag, test og forbedre presise steg som løser et problem.", lesson:"<h3>Planlegg, test, forbedre</h3><p>En algoritme er en tydelig oppskrift. Del problemet opp i mindre deler, følg stegene nøye, test ulike verdier og rett opp feil.</p><code>Start med x = 3<br>Gjenta 2 ganger: x = x + 4<br>Resultat: x = 11</code><p>Løkker gjentar handlinger, og vilkår lar programmet velge mellom ulike steg.</p>" }
+    };
+
+    const bands = {
+      early: ["regning","monster","maling","geometri","statistikk"],
+      middle: ["tall","brok","desimal","prosent","maling","geometri","statistikk","monster","algebra"],
+      upper: ["tall","brok","prosent","geometri","statistikk","algebra","ulikhet","funksjon","sannsynlighet","algoritme"]
+    };
+    const gradeNames = ["1. trinn","2. trinn","3. trinn","4. trinn","5. trinn","6. trinn","7. trinn","8. trinn","9. trinn","10. trinn"];
+    let grade = 8;
+    let selectedTopic = "";
+    let selectedLevel = "lett";
+    let sessionQuestions = [];
+    let testAnswers = [];
+    let questionIndex = 0;
+    let sessionCorrect = 0;
+    let sessionAnswered = 0;
+    let selectedAnswer = null;
+    let answeredCurrent = false;
+    let testMode = false;
+    let testFinished = false;
+
+    function topicsForGrade(value) {
+      const ids = value <= 4 ? bands.early : value <= 7 ? bands.middle : bands.upper;
+      return ids.map(id => ({ id, ...catalog[id] }));
+    }
+    function gradeKey(topicId, value) { return `${value}-${topicId}`; }
+    function scoreStore() {
+      try {
+        const saved = localStorage.getItem("matteverketScores");
+        return saved ? JSON.parse(saved) : { total:0, correct:0, attempts:0, perTopic:{} };
+      } catch (error) {
+        document.getElementById("scoreStorageNotice").textContent = "Nettleseren kunne ikke lese de lokale poengene.";
+        return { total:0, correct:0, attempts:0, perTopic:{} };
+      }
+    }
+    function saveStore(store) {
+      try {
+        localStorage.setItem("matteverketScores", JSON.stringify(store));
+        document.getElementById("scoreStorageNotice").textContent = "";
+      } catch (error) {
+        document.getElementById("scoreStorageNotice").textContent = "Poengene kunne ikke lagres lokalt i denne nettleseren.";
+      }
+    }
+    function showView(id) {
+      document.querySelectorAll(".view").forEach(view => view.classList.toggle("active", view.id === id));
+      document.querySelectorAll(".nav-link").forEach(button => button.classList.toggle("active", button.dataset.view === id));
+      window.scrollTo({ top:0, behavior:"smooth" });
+      if (id === "scores") renderScores();
+      if (id === "teacher") renderTeacher();
+    }
+    document.querySelectorAll("[data-view]").forEach(button => button.addEventListener("click", () => showView(button.dataset.view)));
+
+    function fillGradeSelects() {
+      ["homeGrade","topicsGrade","quizGrade","teacherGrade"].forEach(id => {
+        document.getElementById(id).innerHTML = gradeNames.map((name,index) =>
+          `<option value="${index+1}" ${index+1===grade?"selected":""}>${name}</option>`).join("");
+      });
+    }
+    function buildHomeTopics() {
+      document.getElementById("homeEyebrow").textContent = `Matematikk ${grade}. trinn`;
+      document.getElementById("homeTopics").innerHTML = topicsForGrade(grade).map(topic =>
+        `<button class="topic-card" onclick="openTopic('${topic.id}')"><div class="topic-icon">${topic.icon}</div><h3>${topic.title}</h3><p>${topic.intro}</p></button>`
+      ).join("");
+    }
+    function buildTopicMenu() {
+      const topics = topicsForGrade(grade);
+      if (!topics.some(topic => topic.id === selectedTopic)) selectedTopic = topics[0].id;
+      document.getElementById("topicMenu").innerHTML = topics.map(topic =>
+        `<button class="${topic.id===selectedTopic?"active":""}" onclick="openTopic('${topic.id}')">${topic.short}</button>`
+      ).join("");
+      const topic = topics.find(item => item.id === selectedTopic);
+      document.getElementById("lesson").innerHTML = `<span class="eyebrow">${topic.short} · ${grade}. trinn</span><h2>${topic.title}</h2>${topic.lesson}<p><strong>Tips:</strong> Forklar med egne ord hvorfor metoden virker, og prøv deretter en oppgave.</p>`;
+      document.getElementById("topicDescription").textContent = `Forklaringer og eksempler tilpasset ${grade}. trinn.`;
+    }
+    function openTopic(id) {
+      selectedTopic = id;
+      buildTopicMenu();
+      buildQuizTopicSelect();
+      showView("topics");
+    }
+    function setGrade(value) {
+      grade = Number(value);
+      fillGradeSelects();
+      buildHomeTopics();
+      buildTopicMenu();
+      buildQuizTopicSelect();
+      resetQuiz();
+      renderScores();
+      renderTeacher();
+    }
+    function buildQuizTopicSelect() {
+      const topics = topicsForGrade(grade);
+      if (!topics.some(topic => topic.id === selectedTopic)) selectedTopic = topics[0].id;
+      document.getElementById("quizTopicSelect").innerHTML = topics.map(topic =>
+        `<option value="${topic.id}" ${topic.id===selectedTopic?"selected":""}>${topic.title}</option>`
+      ).join("");
+    }
+
+    function formatNumber(value, decimals) {
+      return decimals ? value.toFixed(1).replace(".", ",") : String(value);
+    }
+    function numericQuestion(text, answer, seed, decimals) {
+      const step = decimals ? 0.1 : Math.max(1, Math.floor(Math.abs(answer) / 8) || 1);
+      const correct = formatNumber(answer, decimals);
+      const options = [correct, formatNumber(answer + step, decimals), formatNumber(answer - step, decimals), formatNumber(answer + 2 * step, decimals)];
+      const shift = seed % options.length;
+      const shuffled = options.slice(shift).concat(options.slice(0, shift));
+      return { q:text, a:shuffled, c:shuffled.indexOf(correct) };
+    }
+    function generatedQuestion(topic, level, index) {
+      const tier = level === "lett" ? 1 : level === "medium" ? 2 : 3;
+      const n = index + 1;
+      const base = Math.floor(grade / 2) + n;
+      if (topic === "regning") {
+        const a = base * tier + 6, b = n + 3;
+        if (index % 3 === 0) return numericQuestion(`Regn ut ${a} + ${b}.`, a+b, n);
+        if (index % 3 === 1) return numericQuestion(`Regn ut ${a+b} − ${b}.`, a, n);
+        return numericQuestion(`Regn ut ${b} · ${tier+1}.`, b*(tier+1), n);
+      }
+      if (topic === "tall") {
+        const a = 2 + n, b = 2 + (n*3) % 7;
+        if (grade >= 8 && index % 2 === 0) return numericQuestion(`Hva er ${a}² + ${b} + ${tier}?`, a*a+b+tier, n);
+        return numericQuestion(`Regn ut ${a} · ${b} + ${tier}.`, a*b+tier, n);
+      }
+      if (topic === "brok") {
+        const denominator = 2 + tier + n % (5+tier), numerator = 1 + n % (denominator-1), multiplier = 2 + n;
+        return numericQuestion(`Hvor mye er ${numerator}/${denominator} av ${denominator*multiplier}?`, numerator*multiplier, n);
+      }
+      if (topic === "desimal") {
+        const a = (base + tier) / 10, b = (n + 4) / 10;
+        return numericQuestion(`Regn ut ${formatNumber(a,true)} + ${formatNumber(b,true)}.`, a+b, n, true);
+      }
+      if (topic === "prosent") {
+        const percent = 10 * (1 + n % 9), whole = 100 * (tier + n % 4);
+        return numericQuestion(`Hva er ${percent} % av ${whole}?`, percent*whole/100, n);
+      }
+      if (topic === "maling") {
+        const value = (n + tier) * 10;
+        const conversion = n % 3;
+        if (conversion === 0) return numericQuestion(`Hvor mange centimeter er ${value} millimeter?`, value/10, n);
+        if (conversion === 1) return numericQuestion(`Hvor mange millimeter er ${value} centimeter?`, value*10, n);
+        return numericQuestion(`Hvor mange centimeter er ${value/100} meter?`, value, n);
+      }
+      if (topic === "geometri") {
+        const length = 3 + n + tier*2, width = 2 + (n*2) % 9 + tier;
+        if (level === "lett") return numericQuestion(`Et rektangel er ${length} cm langt og ${width} cm bredt. Hva er omkretsen?`, 2*(length+width), n);
+        return numericQuestion(`Et rektangel er ${length} cm langt og ${width} cm bredt. Hva er arealet i cm²?`, length*width, n);
+      }
+      if (topic === "statistikk") {
+        const start = 2 + n, step = 1 + tier;
+        return numericQuestion(`Finn gjennomsnittet av ${start}, ${start+step} og ${start+2*step}.`, start+step, n);
+      }
+      if (topic === "monster") {
+        const step = tier + n % 5, first = n % 9 + 1;
+        const sequence = Array.from({length:4}, (_,i) => first+i*step).join(", ");
+        return numericQuestion(`Hva er neste tall i mønsteret ${sequence}, …?`, first+4*step, n);
+      }
+      if (topic === "algebra") {
+        const coefficient = 1 + n % (tier+3), x = 2 + n % 11, constant = 1 + n % 9;
+        return numericQuestion(`Løs ligningen ${coefficient}x + ${constant} = ${coefficient*x+constant}.`, x, n);
+      }
+      if (topic === "ulikhet") {
+        const constant = 2 + n % (7+tier), boundary = 4 + n + tier*2;
+        const answer = `x > ${boundary-constant}`;
+        const options = [answer, `x < ${boundary-constant}`, `x > ${boundary}`, `x ≥ ${boundary-constant}`];
+        const shift = n % 4, shuffled = options.slice(shift).concat(options.slice(0,shift));
+        return { q:`Løs ulikheten x + ${constant} > ${boundary}.`, a:shuffled, c:shuffled.indexOf(answer) };
+      }
+      if (topic === "funksjon") {
+        const coefficient = 1 + n % (tier+4), x = 2 + n % 9, constant = n % 8;
+        return numericQuestion(`Når f(x) = ${coefficient}x + ${constant}, hva er f(${x})?`, coefficient*x+constant, n);
+      }
+      if (topic === "sannsynlighet") {
+        const total = 20 + n + tier*10, favourable = 1 + n % (total-1), correct = `${favourable}/${total}`;
+        const options = [correct, `${favourable+1}/${total}`, `${favourable}/${total+1}`, `${favourable}/${total-1}`];
+        const shift = n % 4, shuffled = options.slice(shift).concat(options.slice(0,shift));
+        return { q:`En pose har ${total} like sannsynlige utfall, og ${favourable} av dem er gunstige. Hva er sannsynligheten?`, a:shuffled, c:shuffled.indexOf(correct) };
+      }
+      const start = n + tier, increment = 2 + n % 5;
+      return numericQuestion(`En algoritme starter med ${start} og legger til ${increment} tre ganger. Hva blir resultatet?`, start+increment*3, n);
+    }
+    function makeQuestionSet(topicId, level) {
+      const areas = {
+        regning:["Addisjon","Subtraksjon","Multiplikasjon"],
+        tall:["Potenser","Regneoperasjoner"],
+        brok:["Brøk av mengder","Brøkforståelse"],
+        desimal:["Plassverdi","Regning med desimaltall"],
+        prosent:["Beregning av prosent"],
+        maling:["Omregning av måleenheter"],
+        geometri:["Omkrets","Areal"],
+        statistikk:["Gjennomsnitt"],
+        monster:["Tallmønster og mønsterregel"],
+        algebra:["Løse ligninger","Variabler og uttrykk"],
+        ulikhet:["Løse ulikheter","Tolke ulikhetstegn"],
+        funksjon:["Beregne funksjonsverdier","Funksjonsuttrykk"],
+        sannsynlighet:["Gunstige utfall","Mulige utfall"],
+        algoritme:["Følge en algoritme","Gjentakelser og løkker"]
+      };
+      return Array.from({length:20}, (_,index) => ({
+        ...generatedQuestion(topicId, level, index),
+        area:areas[topicId][index % areas[topicId].length]
+      }));
+    }
+    function renderQuestion() {
+      const panel = document.getElementById("quizPanel");
+      if (testMode && testFinished) {
+        const percent = Math.round(sessionCorrect / sessionQuestions.length * 100);
+        const missedAreas = {};
+        sessionQuestions.forEach((question,index) => {
+          if (testAnswers[index] !== question.c) missedAreas[question.area] = (missedAreas[question.area] || 0) + 1;
+        });
+        const recommendations = Object.keys(missedAreas).length
+          ? `<p><strong>Områder å øve mer på:</strong></p><ul>${Object.entries(missedAreas).map(([area,count]) => `<li>${area} · ${count} ${count===1?"feil":"feil"}</li>`).join("")}</ul>`
+          : "<p>Ingen tydelige forbedringsområder denne gangen – godt jobbet!</p>";
+        const review = sessionQuestions.map((question,index) => {
+          const picked = testAnswers[index];
+          const result = picked === question.c ? "Riktig" : "Se fasit";
+          const answerReview = picked === question.c
+            ? `<span class="answer-result-correct">Ditt svar: ${question.a[question.c]} · Riktig</span>`
+            : `<span class="answer-result-correct">Fasit: ${question.a[question.c]}</span><br><span class="answer-result-wrong">Ditt svar: ${question.a[picked]}</span>`;
+          return `<li><strong>${result} · ${question.area}:</strong> ${question.q}<br>${answerReview}</li>`;
+        }).join("");
+        panel.innerHTML = `<div class="test-result"><h2>Test fullført</h2><p>Du fikk ${sessionCorrect} av ${sessionQuestions.length} riktige (${percent} %).</p><p class="answer-result-correct">Øktpoeng: ${sessionCorrect*10}</p>${recommendations}<details open><summary>Sjekk svarene</summary><ol class="answer-review">${review}</ol></details><button class="secondary" onclick="openTopic('${selectedTopic}')">Gå til forklaringen</button><p>Resultatet er lagt til i den lokale poengoversikten.</p></div>`;
+        document.getElementById("nextQuestion").disabled = true;
+        document.getElementById("nextQuestion").textContent = "Test fullført";
+        return;
+      }
+      answeredCurrent = false;
+      selectedAnswer = null;
+      const q = sessionQuestions[questionIndex];
+      panel.innerHTML = `<div class="quiz-meta"><span>${testMode?"Test":"Øving"} · Oppgave ${questionIndex+1} av ${sessionQuestions.length}</span><span>${grade}. trinn · ${selectedLevel==="medium"?"Middels":selectedLevel[0].toUpperCase()+selectedLevel.slice(1)}</span></div>
+        <div class="progress"><div style="width:${(questionIndex+1)/sessionQuestions.length*100}%"></div></div>
+        <h2 class="question">${q.q}</h2><div class="answers">${q.a.map((answer,index) => `<button class="answer" onclick="selectAnswer(${index}, this)">${answer}</button>`).join("")}</div>
+        ${testMode ? `<p class="answer-feedback" id="testAnswerFeedback" aria-live="polite">Velg et svar. Du kan gå videre når svaret er valgt; fasiten vises på slutten.</p>` : `<p class="answer-feedback" id="answerFeedback" aria-live="polite"></p>`}`;
+      document.getElementById("checkAnswer").classList.toggle("hidden", testMode);
+      document.getElementById("checkAnswer").disabled = true;
+      document.getElementById("nextQuestion").disabled = true;
+      document.getElementById("nextQuestion").textContent = testMode
+        ? questionIndex === sessionQuestions.length - 1 ? "Sjekk svarene" : "Neste testoppgave"
+        : "Neste oppgave";
+    }
+    function resetQuiz() {
+      buildQuizTopicSelect();
+      sessionQuestions = makeQuestionSet(selectedTopic, selectedLevel);
+      testAnswers = [];
+      questionIndex = 0; sessionCorrect = 0; sessionAnswered = 0; selectedAnswer = null; answeredCurrent = false; testMode = false; testFinished = false;
+      document.getElementById("sessionScore").textContent = "0";
+      document.getElementById("sessionCount").textContent = "0 svar registrert";
+      renderQuestion();
+    }
+    function selectAnswer(index, button) {
+      if ((!testMode && answeredCurrent) || testFinished) return;
+      selectedAnswer = index;
+      document.querySelectorAll(".answer").forEach(answer => answer.classList.remove("selected"));
+      button.classList.add("selected");
+      if (testMode) {
+        testAnswers[questionIndex] = index;
+        sessionAnswered = testAnswers.filter(answer => answer !== null && answer !== undefined).length;
+        document.getElementById("sessionCount").textContent = `${sessionAnswered} av ${sessionQuestions.length} besvart`;
+        document.getElementById("testAnswerFeedback").textContent = "Svar lagret. Trykk «Neste testoppgave» for å fortsette.";
+        document.getElementById("nextQuestion").disabled = false;
+      } else {
+        document.getElementById("checkAnswer").disabled = false;
+      }
+    }
+    function checkPracticeAnswer() {
+      if (selectedAnswer === null || answeredCurrent) return;
+      answeredCurrent = true;
+      const question = sessionQuestions[questionIndex];
+      const answers = [...document.querySelectorAll(".answer")];
+      const isCorrect = selectedAnswer === question.c;
+      answers[question.c].classList.add("correct");
+      if (!isCorrect) answers[selectedAnswer].classList.add("wrong");
+      if (isCorrect) {
+        sessionCorrect++;
+        document.getElementById("sessionScore").textContent = sessionCorrect * 10;
+      }
+      sessionAnswered++;
+      document.getElementById("sessionCount").textContent = `${sessionAnswered} av ${sessionQuestions.length} besvart`;
+      const currentScore = sessionCorrect * 10;
+      document.getElementById("answerFeedback").textContent = isCorrect
+        ? `Riktig svar! 10 poeng lagt til. Øktresultat: ${currentScore} poeng.`
+        : `Ikke helt. Riktig svar er ${question.a[question.c]}. Øktresultat: ${currentScore} poeng.`;
+      document.getElementById("checkAnswer").disabled = true;
+      const store = scoreStore();
+      store.attempts = (store.attempts || 0) + 1;
+      if (isCorrect) {
+        store.total = (store.total || 0) + 10;
+        store.correct = (store.correct || 0) + 1;
+        const key = gradeKey(selectedTopic, grade);
+        store.perTopic = store.perTopic || {};
+        store.perTopic[key] = (store.perTopic[key] || 0) + 10;
+      }
+      saveStore(store);
+      document.getElementById("nextQuestion").disabled = false;
+      renderScores();
+      renderTeacher();
+    }
+    document.getElementById("nextQuestion").addEventListener("click", () => {
+      if (testMode) {
+        if (testAnswers[questionIndex] === null || testAnswers[questionIndex] === undefined) return;
+        if (questionIndex === sessionQuestions.length - 1) {
+          submitTest();
+          return;
+        }
+        questionIndex++;
+      } else {
+        if (!answeredCurrent) return;
+        if (questionIndex === sessionQuestions.length - 1) {
+          questionIndex = 0;
+          sessionCorrect = 0;
+          sessionAnswered = 0;
+          document.getElementById("sessionScore").textContent = "0";
+          document.getElementById("sessionCount").textContent = "0 svar registrert";
+        } else {
+          questionIndex++;
+        }
+      }
+      renderQuestion();
+    });
+    function submitTest() {
+      sessionCorrect = sessionQuestions.reduce((total,question,index) => total + (testAnswers[index] === question.c ? 1 : 0), 0);
+      sessionAnswered = sessionQuestions.length;
+      testFinished = true;
+      document.getElementById("sessionScore").textContent = sessionCorrect * 10;
+      document.getElementById("sessionCount").textContent = `${sessionAnswered} av ${sessionQuestions.length} besvart`;
+      const store = scoreStore();
+      store.attempts = (store.attempts || 0) + sessionQuestions.length;
+      store.correct = (store.correct || 0) + sessionCorrect;
+      store.total = (store.total || 0) + sessionCorrect * 10;
+      store.perTopic = store.perTopic || {};
+      const key = gradeKey(selectedTopic, grade);
+      store.perTopic[key] = (store.perTopic[key] || 0) + sessionCorrect * 10;
+      saveStore(store);
+      renderQuestion();
+      renderScores();
+      renderTeacher();
+    }
+    document.getElementById("startTest").addEventListener("click", () => {
+      selectedTopic = document.getElementById("quizTopicSelect").value;
+      selectedLevel = document.getElementById("quizLevelSelect").value;
+      sessionQuestions = makeQuestionSet(selectedTopic, selectedLevel);
+      testAnswers = Array(sessionQuestions.length).fill(null);
+      questionIndex = 0; sessionCorrect = 0; sessionAnswered = 0; selectedAnswer = null; answeredCurrent = false; testMode = true; testFinished = false;
+      document.getElementById("sessionScore").textContent = "0";
+      document.getElementById("sessionCount").textContent = "0 av 20 besvart";
+      renderQuestion();
+    });
+    document.getElementById("quizTopicSelect").addEventListener("change", event => {
+      selectedTopic = event.target.value;
+      resetQuiz();
+    });
+    document.getElementById("quizLevelSelect").addEventListener("change", event => {
+      selectedLevel = event.target.value;
+      resetQuiz();
+    });
+    ["homeGrade","topicsGrade","quizGrade","teacherGrade"].forEach(id => {
+      document.getElementById(id).addEventListener("change", event => setGrade(event.target.value));
+    });
+
+    function renderScores() {
+      const store = scoreStore();
+      document.getElementById("totalScore").textContent = store.total || 0;
+      document.getElementById("correctCount").textContent = store.correct || 0;
+      const topics = topicsForGrade(grade);
+      const values = topics.map(topic => store.perTopic?.[gradeKey(topic.id,grade)] || 0);
+      const completed = values.filter(value => value >= 30).length;
+      document.getElementById("completedTopics").textContent = `${completed}/${topics.length}`;
+      const max = Math.max(...values, 50);
+      document.getElementById("scoreBars").innerHTML = topics.map((topic,index) =>
+        `<div class="bar-wrap"><div class="bar" style="height:${Math.max(4,values[index]/max*88)}%"><span>${values[index]}</span></div></div>`
+      ).join("");
+      document.getElementById("scoreLabels").style.gridTemplateColumns = `repeat(${topics.length},1fr)`;
+      document.getElementById("scoreLabels").innerHTML = topics.map(topic => `<div>${topic.short}</div>`).join("");
+    }
+    function renderTeacher() {
+      if (!document.getElementById("teacherRows")) return;
+      const store = scoreStore(), topics = topicsForGrade(grade);
+      const values = topics.map(topic => store.perTopic?.[gradeKey(topic.id,grade)] || 0);
+      document.getElementById("teacherPoints").textContent = store.total || 0;
+      document.getElementById("teacherCorrect").textContent = store.correct || 0;
+      document.getElementById("teacherTopicCount").textContent = topics.length;
+      document.getElementById("teacherCompleted").textContent = values.filter(value => value >= 30).length;
+      document.getElementById("teacherRows").innerHTML = topics.map((topic,index) =>
+        `<tr><td>${topic.title}</td><td>${values[index]}</td><td>${values[index] >= 30 ? "På god vei" : values[index] ? "Øv videre" : "Ikke startet"}</td><td><span class="tag">${topic.short}</span></td></tr>`
+      ).join("");
+    }
+
+    const loginModal = document.getElementById("loginModal");
+    document.getElementById("loginButton").addEventListener("click", () => loginModal.classList.remove("hidden"));
+    document.getElementById("cancelLogin").addEventListener("click", () => loginModal.classList.add("hidden"));
+    loginModal.addEventListener("click", event => { if (event.target === loginModal) loginModal.classList.add("hidden"); });
+    document.getElementById("loginForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const nickname = document.getElementById("nickname").value.trim();
+      const role = document.getElementById("role").value;
+      if (!nickname) return;
+      const button = document.getElementById("loginButton");
+      button.textContent = nickname;
+      button.className = "profile-btn";
+      loginModal.classList.add("hidden");
+      if (role === "laerer") showView("teacher");
+    });
+
+    fillGradeSelects();
+    buildHomeTopics();
+    buildTopicMenu();
+    buildQuizTopicSelect();
+    resetQuiz();
+    renderScores();
+    renderTeacher();
+  </script>
 </body>
 </html>
