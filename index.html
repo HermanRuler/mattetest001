@@ -272,13 +272,13 @@
       letter-spacing: .05em;
       text-transform: uppercase;
     }
-    .geometry-grid {
+    .diagram-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
       margin: 18px 0;
     }
-    .geometry-figure {
+    .diagram-figure {
       min-width: 0;
       margin: 0;
       padding: 16px;
@@ -286,11 +286,12 @@
       border-radius: 12px;
       background: #f8faf8;
     }
-    .geometry-figure svg { display: block; width: 100%; height: auto; }
-    .geometry-figure svg text { fill: var(--ink); font-family: inherit; font-size: 14px; }
-    .geometry-figure svg .ruler-labels text { font-size: 11px; }
-    .geometry-figure figcaption { margin-top: 10px; color: #4f5a6a; font-size: 14px; line-height: 1.6; }
-    .geometry-figure figcaption strong { display: block; margin-bottom: 4px; color: var(--green-dark); }
+    .diagram-figure svg { display: block; width: 100%; height: auto; }
+    .diagram-figure svg text { fill: var(--ink); font-family: inherit; font-size: 14px; }
+    .diagram-figure svg .ruler-labels text { font-size: 11px; }
+    .diagram-figure svg text.place-value-digit { font-size: 30px; }
+    .diagram-figure figcaption { margin-top: 10px; color: #4f5a6a; font-size: 14px; line-height: 1.6; }
+    .diagram-figure figcaption strong { display: block; margin-bottom: 4px; color: var(--green-dark); }
     .math-fraction {
       display: inline-grid;
       grid-template-rows: auto 2px auto;
@@ -499,7 +500,7 @@
       .grade-control { justify-content: space-between; }
       .answers { grid-template-columns: 1fr; }
       .fraction-lesson-grid { grid-template-columns: 1fr; }
-      .geometry-grid { grid-template-columns: 1fr; }
+      .diagram-grid { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: 1fr; }
       .teacher-grid { grid-template-columns: 1fr 1fr; }
       .teacher-table { overflow-x: auto; }
@@ -669,6 +670,57 @@
       tall: { short:"Tall", icon:"ℕ", title:"Tall og tallforståelse", intro:"Se hvordan tall kan representeres, sammenlignes og regnes med.", lesson:`
         <h3>Viktige byggesteiner i tallforståelse</h3>
         <p>Tallforståelse handler om mer enn å huske regler. Du skal forstå hva tall betyr, hvordan de henger sammen, og kunne velge en nyttig måte å regne på.</p>
+        <div class="diagram-grid">
+          <figure class="diagram-figure">
+            <svg viewBox="0 0 400 125" role="img" aria-labelledby="number-line-title number-line-desc">
+              <title id="number-line-title">Tallinje med negative tall og positive tall</title>
+              <desc id="number-line-desc">Tallene minus tre, minus en og to er markert. Tallene øker mot høyre.</desc>
+              <path d="M32 68 H368 M32 68 l10 -6 M32 68 l10 6 M368 68 l-10 -6 M368 68 l-10 6" fill="none" stroke="#1f7a5c" stroke-width="3"/>
+              <g stroke="#667085" stroke-width="2">
+                <path d="M32 59 V77 M74 59 V77 M116 59 V77 M158 59 V77 M200 59 V77 M242 59 V77 M284 59 V77 M326 59 V77 M368 59 V77"/>
+              </g>
+              <g fill="#f5b942" stroke="#172033" stroke-width="2">
+                <circle cx="74" cy="68" r="7"/><circle cx="158" cy="68" r="7"/><circle cx="284" cy="68" r="7"/>
+              </g>
+              <g text-anchor="middle">
+                <text x="32" y="101">−4</text><text x="74" y="43">−3</text>
+                <text x="116" y="101">−2</text><text x="158" y="43">−1</text>
+                <text x="200" y="101">0</text><text x="242" y="101">1</text>
+                <text x="284" y="43">2</text><text x="326" y="101">3</text><text x="368" y="101">4</text>
+              </g>
+            </svg>
+            <figcaption><strong>Størrelse og tallinje</strong>Tallene blir større mot høyre. −3 ligger til venstre for −1, og 2 ligger til høyre for 0.</figcaption>
+          </figure>
+          <figure class="diagram-figure">
+            <svg viewBox="0 0 440 150" role="img" aria-labelledby="place-value-title place-value-desc">
+              <title id="place-value-title">Plassverdiene i tallet 3 482</title>
+              <desc id="place-value-desc">Tallet er delt i 3 tusener, 4 hundrere, 8 tiere og 2 enere.</desc>
+              <g text-anchor="middle">
+                <g>
+                  <rect x="12" y="30" width="96" height="74" rx="8" fill="#eaf4ef" stroke="#1f7a5c" stroke-width="2"/>
+                  <text x="60" y="21">Tusen</text><text class="place-value-digit" x="60" y="76" font-weight="700">3</text>
+                  <text x="60" y="128">3 000</text>
+                </g>
+                <g>
+                  <rect x="118" y="30" width="96" height="74" rx="8" fill="#fff5dc" stroke="#d89a21" stroke-width="2"/>
+                  <text x="166" y="21">Hundrer</text><text class="place-value-digit" x="166" y="76" font-weight="700">4</text>
+                  <text x="166" y="128">400</text>
+                </g>
+                <g>
+                  <rect x="224" y="30" width="96" height="74" rx="8" fill="#eaf4ef" stroke="#1f7a5c" stroke-width="2"/>
+                  <text x="272" y="21">Tiere</text><text class="place-value-digit" x="272" y="76" font-weight="700">8</text>
+                  <text x="272" y="128">80</text>
+                </g>
+                <g>
+                  <rect x="330" y="30" width="96" height="74" rx="8" fill="#fff5dc" stroke="#d89a21" stroke-width="2"/>
+                  <text x="378" y="21">Enere</text><text class="place-value-digit" x="378" y="76" font-weight="700">2</text>
+                  <text x="378" y="128">2</text>
+                </g>
+              </g>
+            </svg>
+            <figcaption><strong>Plassverdi</strong>Plassen bestemmer verdien: 3 482 = 3 000 + 400 + 80 + 2.</figcaption>
+          </figure>
+        </div>
         <div class="worked-example">
           <span class="example-level">1 · Mengde og tallbilder</span>
           <h4>Et tall forteller hvor mange</h4>
@@ -858,6 +910,41 @@ tiere:    6  → rund opp
             <strong>Den omvendte brøken</strong>
           </div>
         </div>
+        <div class="diagram-grid">
+          <figure class="diagram-figure">
+            <svg viewBox="0 0 360 150" role="img" aria-labelledby="equivalent-fractions-title equivalent-fractions-desc">
+              <title id="equivalent-fractions-title">En halv er like mye som to firedeler</title>
+              <desc id="equivalent-fractions-desc">To like lange brøkstriper viser at en av to deler er like mye som to av fire deler.</desc>
+              <g font-weight="700">
+                <text x="54" y="53" text-anchor="middle">1/2</text>
+                <text x="54" y="115" text-anchor="middle">2/4</text>
+              </g>
+              <rect x="94" y="28" width="220" height="36" rx="4" fill="#fff" stroke="#1f7a5c" stroke-width="2"/>
+              <rect x="96" y="30" width="108" height="32" fill="#f5b942"/>
+              <path d="M204 28 V64" stroke="#1f7a5c" stroke-width="2"/>
+              <rect x="94" y="90" width="220" height="36" rx="4" fill="#fff" stroke="#1f7a5c" stroke-width="2"/>
+              <rect x="96" y="92" width="108" height="32" fill="#f5b942"/>
+              <path d="M149 90 V126 M204 90 V126 M259 90 V126" stroke="#1f7a5c" stroke-width="2"/>
+            </svg>
+            <figcaption><strong>Likeverdige brøker</strong>Stripene har like stor helhet. 1/2 og 2/4 dekker samme lengde, derfor er 1/2 = 2/4.</figcaption>
+          </figure>
+          <figure class="diagram-figure">
+            <svg viewBox="0 0 360 150" role="img" aria-labelledby="fraction-line-title fraction-line-desc">
+              <title id="fraction-line-title">Tallinje med firedeler fra null til to</title>
+              <desc id="fraction-line-desc">Tallet tre todeler er markert mellom en og to, midt mellom en og to.</desc>
+              <path d="M30 72 H330 M30 72 l9 -6 M30 72 l9 6 M330 72 l-9 -6 M330 72 l-9 6" fill="none" stroke="#1f7a5c" stroke-width="3"/>
+              <g stroke="#667085" stroke-width="2">
+                <path d="M30 62 V82 M67.5 65 V79 M105 62 V82 M142.5 65 V79 M180 62 V82 M217.5 65 V79 M255 62 V82 M292.5 65 V79 M330 62 V82"/>
+              </g>
+              <circle cx="255" cy="72" r="7" fill="#f5b942" stroke="#172033" stroke-width="2"/>
+              <g text-anchor="middle">
+                <text x="30" y="108">0</text><text x="105" y="108">1/2</text>
+                <text x="180" y="108">1</text><text x="255" y="48">3/2</text><text x="330" y="108">2</text>
+              </g>
+            </svg>
+            <figcaption><strong>Brøk på tallinja</strong>3/2 ligger mellom 1 og 2. Brøk kan altså være større enn én hel.</figcaption>
+          </figure>
+        </div>
         <h3>Forkorte brøker</h3>
         <p>En brøk kan forkortes når telleren og nevneren kan deles på samme tall. Del begge med det samme tallet, så endrer ikke mengden brøken viser seg. Vi forkorter til tallene ikke lenger har en felles divisor større enn 1.</p>
         <div class="math-step">
@@ -885,6 +972,30 @@ tiere:    6  → rund opp
           <span class="math-fraction"><span class="numerator">3</span><span class="fraction-line"></span><span class="denominator">12</span></span> =
           <span class="math-fraction"><span class="numerator">7</span><span class="fraction-line"></span><span class="denominator">12</span></span>
         </code>
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 360 170" role="img" aria-labelledby="fraction-add-title fraction-add-desc">
+            <title id="fraction-add-title">Illustrasjon av en firedel pluss to firedeler</title>
+            <desc id="fraction-add-desc">En firedel pluss to firedeler gir tre firedeler av samme helhet.</desc>
+            <g font-weight="700">
+              <text x="52" y="43" text-anchor="middle">1/4</text>
+              <text x="52" y="93" text-anchor="middle">2/4</text>
+              <text x="52" y="143" text-anchor="middle">3/4</text>
+            </g>
+            <g stroke="#1f7a5c" stroke-width="2">
+              <rect x="92" y="20" width="220" height="32" rx="4" fill="#fff"/>
+              <rect x="94" y="22" width="52" height="28" fill="#1f7a5c" stroke="none"/>
+              <path d="M147 20 V52 M202 20 V52 M257 20 V52"/>
+              <rect x="92" y="70" width="220" height="32" rx="4" fill="#fff"/>
+              <rect x="94" y="72" width="108" height="28" fill="#f5b942" stroke="none"/>
+              <path d="M147 70 V102 M202 70 V102 M257 70 V102"/>
+              <rect x="92" y="120" width="220" height="32" rx="4" fill="#fff"/>
+              <rect x="94" y="122" width="52" height="28" fill="#1f7a5c" stroke="none"/>
+              <rect x="149" y="122" width="108" height="28" fill="#f5b942" stroke="none"/>
+              <path d="M147 120 V152 M202 120 V152 M257 120 V152"/>
+            </g>
+          </svg>
+          <figcaption><strong>Legg sammen brøker med samme nevner</strong>Helheten er delt i fire like deler. 1/4 + 2/4 = 3/4.</figcaption>
+        </figure>
         <h3>Gange brøker</h3>
         <p>Når du ganger to brøker, ganger du teller med teller og nevner med nevner. Forkort svaret hvis det er mulig.</p>
         <code class="math-expression">
@@ -956,8 +1067,8 @@ tiere:    6  → rund opp
       geometri: { short:"Geometri", icon:"△", title:"Geometri og måling", intro:"Undersøk figurer, vinkler, omkrets, areal og rom.", lesson:`
         <h3>Vinkler og trekanter</h3>
         <p>En spiss vinkel er mindre enn 90°, en rett vinkel er 90°, og en stump vinkel er større enn 90° men mindre enn 180°. Vinklene i en trekant er alltid 180° til sammen.</p>
-        <div class="geometry-grid">
-          <figure class="geometry-figure">
+        <div class="diagram-grid">
+          <figure class="diagram-figure">
             <svg viewBox="0 0 360 130" role="img" aria-labelledby="angle-types-title angle-types-desc">
               <title id="angle-types-title">Spiss, rett og stump vinkel</title>
               <desc id="angle-types-desc">Tegninger av vinklene 45, 90 og 120 grader.</desc>
@@ -975,7 +1086,7 @@ tiere:    6  → rund opp
             </svg>
             <figcaption><strong>Tre typer vinkler</strong>Den lille firkanten markerer den rette vinkelen.</figcaption>
           </figure>
-          <figure class="geometry-figure">
+          <figure class="diagram-figure">
             <svg viewBox="0 0 300 220" role="img" aria-labelledby="triangle-title triangle-desc">
               <title id="triangle-title">Trekant med vinklene 50, 60 og 70 grader</title>
               <desc id="triangle-desc">De tre vinklene i trekanten er markert og blir til sammen 180 grader.</desc>
@@ -991,8 +1102,8 @@ tiere:    6  → rund opp
         </div>
         <h3>Omkrets og areal</h3>
         <p>Omkrets er lengden rundt en figur. Areal er størrelsen på flaten inni. Rutenettet viser at et rektangel på 8 cm ganger 3 cm dekker 24 ruter på 1 cm².</p>
-        <div class="geometry-grid">
-          <figure class="geometry-figure">
+        <div class="diagram-grid">
+          <figure class="diagram-figure">
             <svg viewBox="0 0 340 190" role="img" aria-labelledby="rectangle-title rectangle-desc">
               <title id="rectangle-title">Rektangel med lengde 8 centimeter og bredde 3 centimeter</title>
               <desc id="rectangle-desc">Et rutenett med 8 kolonner og 3 rader viser arealet på 24 kvadratcentimeter.</desc>
@@ -1008,7 +1119,7 @@ tiere:    6  → rund opp
             </svg>
             <figcaption><strong>Rektangelets areal og omkrets</strong>A = 8 · 3 = 24 cm². O = 2 · (8 + 3) = 22 cm.</figcaption>
           </figure>
-          <figure class="geometry-figure">
+          <figure class="diagram-figure">
             <svg viewBox="0 0 340 190" role="img" aria-labelledby="cuboid-title cuboid-desc">
               <title id="cuboid-title">Rektangulær boks med mål 4, 3 og 2 centimeter</title>
               <desc id="cuboid-desc">En romfigur med lengde 4 centimeter, bredde 3 centimeter og høyde 2 centimeter.</desc>
@@ -1026,7 +1137,7 @@ tiere:    6  → rund opp
         </div>
         <h3>Måleenheter og omregning</h3>
         <p>Når vi går fra meter til centimeter, ganger vi med 100. Figuren viser at én meter består av 100 centimeter.</p>
-        <figure class="geometry-figure">
+        <figure class="diagram-figure">
           <svg viewBox="0 0 360 125" role="img" aria-labelledby="ruler-title ruler-desc">
             <title id="ruler-title">Målebånd fra null til hundre centimeter</title>
             <desc id="ruler-desc">En meterstrek delt inn i ti like deler, hver del er ti centimeter.</desc>
