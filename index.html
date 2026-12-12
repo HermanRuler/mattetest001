@@ -242,6 +242,46 @@
       background: #f3f6f4; border-left: 4px solid var(--green);
       border-radius: 8px; color: var(--ink); font-family: Georgia, serif; font-size: 20px;
     }
+    .math-fraction {
+      display: inline-grid;
+      grid-template-rows: auto 2px auto;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 5px;
+      text-align: center;
+      font-family: Georgia, serif;
+      font-size: 0.9em;
+      line-height: 1;
+    }
+    .math-fraction .numerator,
+    .math-fraction .denominator {
+      min-width: 1.2em;
+      padding: 1px 3px;
+    }
+    .math-fraction .fraction-line {
+      width: 100%;
+      height: 0;
+      border-top: 2px solid currentColor;
+      margin: 2px 0;
+    }
+    .math-expression {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      font-family: Georgia, serif;
+    }
+    .math-step {
+      display: grid;
+      grid-template-columns: max-content;
+      justify-items: start;
+      gap: 12px;
+    }
+    .math-answer {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+    }
     .fraction-lesson-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -588,12 +628,12 @@
         <code>4² = 4 · 4 = 16<br>√25 = 5 fordi 5 · 5 = 25</code>` },
       brok: { short:"Brøk", icon:"½", title:"Brøk", intro:"Brøk beskriver deler av en helhet og forholdet mellom mengder.", lesson:`
         <h3>Teller og nevner</h3>
-        <p>Brøken a/b beskriver en helhet delt i b like store deler, der a av delene er valgt. Nevneren kan ikke være null. Brøker som 1/2 og 2/4 har samme verdi fordi både teller og nevner er ganget med det samme tallet.</p>
-        <code>1/2 = 2/4 = 4/8<br>6/8 = 3/4 (forkort med 2)</code>
+        <p>Brøkstreken betyr «delt på». Tallet over streken, <strong>telleren</strong>, forteller hvor mange av de like store delene vi har. Tallet under streken, <strong>nevneren</strong>, forteller hvor mange like store deler én helhet er delt i. Nevneren kan aldri være null.</p>
+        <p>I <span class="math-fraction"><span class="numerator">3</span><span class="fraction-line"></span><span class="denominator">4</span></span> er helheten delt i 4 like deler, og vi teller 3 av dem. Telleren og nevneren må beskrive like store deler av samme helhet.</p>
         <div class="fraction-lesson-grid" aria-label="Illustrasjoner av brøk">
           <div class="fraction-picture">
             <div class="fraction-pizza three-fourths" role="img" aria-label="En sirkel der tre av fire deler er gule"></div>
-            <strong>3/4 er fargelagt</strong>
+            <strong><span class="math-fraction"><span class="numerator">3</span><span class="fraction-line"></span><span class="denominator">4</span></span> er fargelagt</strong>
           </div>
           <div class="fraction-picture">
             <div class="fraction-bars" role="img" aria-label="Tre av fire like lange deler er fargelagte">
@@ -602,25 +642,78 @@
             <strong>3 av 4 er like mye</strong>
           </div>
           <div class="fraction-picture">
-            <div class="fraction-reciprocal" role="img" aria-label="Brøken to tredjedeler snus til tre halvdele"><span>2/3</span><span class="arrow">→</span><span>3/2</span></div>
+            <div class="fraction-reciprocal" role="img" aria-label="Brøken to tredjedeler snus til tre halvdele">
+              <span class="math-fraction"><span class="numerator">2</span><span class="fraction-line"></span><span class="denominator">3</span></span>
+              <span class="arrow">→</span>
+              <span class="math-fraction"><span class="numerator">3</span><span class="fraction-line"></span><span class="denominator">2</span></span>
+            </div>
             <strong>Den omvendte brøken</strong>
           </div>
         </div>
+        <h3>Forkorte brøker</h3>
+        <p>En brøk kan forkortes når telleren og nevneren kan deles på samme tall. Del begge med det samme tallet, så endrer ikke mengden brøken viser seg. Vi forkorter til tallene ikke lenger har en felles divisor større enn 1.</p>
+        <div class="math-step">
+          <div class="math-expression">
+            <span class="math-fraction"><span class="numerator">6</span><span class="fraction-line"></span><span class="denominator">8</span></span> =
+            <span class="math-fraction"><span class="numerator">6 ÷ 2</span><span class="fraction-line"></span><span class="denominator">8 ÷ 2</span></span> =
+            <span class="math-fraction"><span class="numerator">3</span><span class="fraction-line"></span><span class="denominator">4</span></span>
+          </div>
+          <span>Vi deler både teller og nevner med 2.</span>
+        </div>
+        <div class="math-step">
+          <div class="math-expression">
+            <span class="math-fraction"><span class="numerator">12</span><span class="fraction-line"></span><span class="denominator">18</span></span> =
+            <span class="math-fraction"><span class="numerator">12 ÷ 6</span><span class="fraction-line"></span><span class="denominator">18 ÷ 6</span></span> =
+            <span class="math-fraction"><span class="numerator">2</span><span class="fraction-line"></span><span class="denominator">3</span></span>
+          </div>
+          <span>Her deler vi begge med 6. 2 og 3 har ingen felles divisor større enn 1, så brøken er ferdig forkortet.</span>
+        </div>
         <h3>Legge sammen og trekke fra</h3>
         <p>Brøker må ha samme nevner før tellerne kan legges sammen eller trekkes fra. Finn en felles nevner ved å utvide brøkene.</p>
-        <code>1/3 + 1/4 = 4/12 + 3/12 = 7/12</code>
+        <code class="math-expression">
+          <span class="math-fraction"><span class="numerator">1</span><span class="fraction-line"></span><span class="denominator">3</span></span> +
+          <span class="math-fraction"><span class="numerator">1</span><span class="fraction-line"></span><span class="denominator">4</span></span> =
+          <span class="math-fraction"><span class="numerator">4</span><span class="fraction-line"></span><span class="denominator">12</span></span> +
+          <span class="math-fraction"><span class="numerator">3</span><span class="fraction-line"></span><span class="denominator">12</span></span> =
+          <span class="math-fraction"><span class="numerator">7</span><span class="fraction-line"></span><span class="denominator">12</span></span>
+        </code>
         <h3>Gange brøker</h3>
         <p>Når du ganger to brøker, ganger du teller med teller og nevner med nevner. Forkort svaret hvis det er mulig.</p>
-        <code>2/3 · 3/4 = (2 · 3)/(3 · 4) = 6/12 = 1/2</code>
+        <code class="math-expression">
+          <span class="math-fraction"><span class="numerator">2</span><span class="fraction-line"></span><span class="denominator">3</span></span> ·
+          <span class="math-fraction"><span class="numerator">3</span><span class="fraction-line"></span><span class="denominator">4</span></span> =
+          <span class="math-fraction"><span class="numerator">2 · 3</span><span class="fraction-line"></span><span class="denominator">3 · 4</span></span> =
+          <span class="math-fraction"><span class="numerator">6</span><span class="fraction-line"></span><span class="denominator">12</span></span> =
+          <span class="math-fraction"><span class="numerator">1</span><span class="fraction-line"></span><span class="denominator">2</span></span>
+        </code>
         <p>Du kan også gange en brøk med et helt tall: gangenummeret ganges inn i telleren.</p>
-        <code>3 · 2/5 = 6/5 = 1 1/5</code>
+        <code class="math-expression">3 · <span class="math-fraction"><span class="numerator">2</span><span class="fraction-line"></span><span class="denominator">5</span></span> =
+          <span class="math-fraction"><span class="numerator">6</span><span class="fraction-line"></span><span class="denominator">5</span></span> = 1
+          <span class="math-fraction"><span class="numerator">1</span><span class="fraction-line"></span><span class="denominator">5</span></span>
+        </code>
         <h3>Dele brøker</h3>
         <p>Å dele med en brøk er det samme som å gange med den omvendte brøken. Snu brøken til høyre, endre divisjonstegnet til multiplikasjon, og regn videre.</p>
-        <code>2/3 ÷ 4/5 = 2/3 · 5/4 = 10/12 = 5/6</code>
-        <p>Kontroll: svaret ganget med divisor skal gi dividend. Her er 5/6 · 4/5 = 20/30 = 2/3.</p>
+        <code class="math-expression">
+          <span class="math-fraction"><span class="numerator">2</span><span class="fraction-line"></span><span class="denominator">3</span></span> ÷
+          <span class="math-fraction"><span class="numerator">4</span><span class="fraction-line"></span><span class="denominator">5</span></span> =
+          <span class="math-fraction"><span class="numerator">2</span><span class="fraction-line"></span><span class="denominator">3</span></span> ·
+          <span class="math-fraction"><span class="numerator">5</span><span class="fraction-line"></span><span class="denominator">4</span></span> =
+          <span class="math-fraction"><span class="numerator">10</span><span class="fraction-line"></span><span class="denominator">12</span></span> =
+          <span class="math-fraction"><span class="numerator">5</span><span class="fraction-line"></span><span class="denominator">6</span></span>
+        </code>
+        <p>Kontroll: svaret ganget med divisor skal gi dividend.</p>
+        <code class="math-expression">
+          <span class="math-fraction"><span class="numerator">5</span><span class="fraction-line"></span><span class="denominator">6</span></span> ·
+          <span class="math-fraction"><span class="numerator">4</span><span class="fraction-line"></span><span class="denominator">5</span></span> =
+          <span class="math-fraction"><span class="numerator">20</span><span class="fraction-line"></span><span class="denominator">30</span></span> =
+          <span class="math-fraction"><span class="numerator">2</span><span class="fraction-line"></span><span class="denominator">3</span></span>
+        </code>
         <h3>Brøk av en mengde</h3>
         <p>For å finne en brøkdel av et tall deler du først på nevneren og ganger deretter med telleren.</p>
-        <code>3/5 av 20 = (20 ÷ 5) · 3 = 4 · 3 = 12</code>
+        <code class="math-expression">
+          <span class="math-fraction"><span class="numerator">3</span><span class="fraction-line"></span><span class="denominator">5</span></span> av 20 =
+          (20 ÷ 5) · 3 = 4 · 3 = 12
+        </code>
         <p>Sjekk om svaret er rimelig: 3/5 er litt mer enn halvparten, og litt mer enn halvparten av 20 er litt over 10.</p>` },
       desimal: { short:"Desimal", icon:"0,1", title:"Desimaltall", intro:"Bruk plassverdisystemet til å regne med tideler og hundredeler.", lesson:`
         <h3>Plassverdi etter komma</h3>
@@ -853,6 +946,11 @@
       if (denominator < 0) return `${-numerator}/${-denominator}`;
       return `${numerator}/${denominator}`;
     }
+    function fractionMarkup(text) {
+      return String(text).replace(/(-?\d+)\s*\/\s*(-?\d+)/g, (_, numerator, denominator) =>
+        `<span class="math-fraction" aria-label="${numerator} delt på ${denominator}"><span class="numerator">${numerator}</span><span class="fraction-line"></span><span class="denominator">${denominator}</span></span>`
+      );
+    }
     function fractionQuestion(text, numerator, denominator, seed) {
       const correct = fractionString(numerator, denominator);
       const options = [
@@ -990,9 +1088,9 @@
           const picked = testAnswers[index];
           const result = picked === question.c ? "Riktig" : "Se fasit";
           const answerReview = picked === question.c
-            ? `<span class="answer-result-correct">Ditt svar: ${question.a[question.c]} · Riktig</span>`
-            : `<span class="answer-result-correct">Fasit: ${question.a[question.c]}</span><br><span class="answer-result-wrong">Ditt svar: ${question.a[picked]}</span>`;
-          return `<li><strong>${result} · ${question.area}:</strong> ${question.q}<br>${answerReview}</li>`;
+            ? `<span class="answer-result-correct">Ditt svar: ${fractionMarkup(question.a[question.c])} · Riktig</span>`
+            : `<span class="answer-result-correct">Fasit: ${fractionMarkup(question.a[question.c])}</span><br><span class="answer-result-wrong">Ditt svar: ${fractionMarkup(question.a[picked])}</span>`;
+          return `<li><strong>${result} · ${question.area}:</strong> ${fractionMarkup(question.q)}<br>${answerReview}</li>`;
         }).join("");
         panel.innerHTML = `<div class="test-result"><h2>Test fullført</h2><p>Du fikk ${sessionCorrect} av ${sessionQuestions.length} riktige (${percent} %).</p><p class="answer-result-correct">Øktpoeng: ${sessionCorrect*10}</p>${recommendations}<details open><summary>Sjekk svarene</summary><ol class="answer-review">${review}</ol></details><button class="secondary" onclick="openTopic('${selectedTopic}')">Gå til forklaringen</button><p>Resultatet er lagt til i den lokale poengoversikten.</p></div>`;
         document.getElementById("nextQuestion").disabled = true;
@@ -1004,7 +1102,7 @@
       const q = sessionQuestions[questionIndex];
       panel.innerHTML = `<div class="quiz-meta"><span>${testMode?"Test":"Øving"} · Oppgave ${questionIndex+1} av ${sessionQuestions.length}</span><span>${grade}. trinn · ${selectedLevel==="medium"?"Middels":selectedLevel[0].toUpperCase()+selectedLevel.slice(1)}</span></div>
         <div class="progress"><div style="width:${(questionIndex+1)/sessionQuestions.length*100}%"></div></div>
-        <h2 class="question">${q.q}</h2><div class="answers">${q.a.map((answer,index) => `<button class="answer" onclick="selectAnswer(${index}, this)">${answer}</button>`).join("")}</div>
+        <h2 class="question">${fractionMarkup(q.q)}</h2><div class="answers">${q.a.map((answer,index) => `<button class="answer" onclick="selectAnswer(${index}, this)">${fractionMarkup(answer)}</button>`).join("")}</div>
         ${testMode ? `<p class="answer-feedback" id="testAnswerFeedback" aria-live="polite">Velg et svar. Du kan gå videre når svaret er valgt; fasiten vises på slutten.</p>` : `<p class="answer-feedback" id="answerFeedback" aria-live="polite"></p>`}`;
       document.getElementById("checkAnswer").classList.toggle("hidden", testMode);
       document.getElementById("checkAnswer").disabled = true;
@@ -1052,9 +1150,9 @@
       sessionAnswered++;
       document.getElementById("sessionCount").textContent = `${sessionAnswered} av ${sessionQuestions.length} besvart`;
       const currentScore = sessionCorrect * 10;
-      document.getElementById("answerFeedback").textContent = isCorrect
+      document.getElementById("answerFeedback").innerHTML = isCorrect
         ? `Riktig svar! 10 poeng lagt til. Øktresultat: ${currentScore} poeng.`
-        : `Ikke helt. Riktig svar er ${question.a[question.c]}. Øktresultat: ${currentScore} poeng.`;
+        : `Ikke helt. Riktig svar er ${fractionMarkup(question.a[question.c])}. Øktresultat: ${currentScore} poeng.`;
       document.getElementById("checkAnswer").disabled = true;
       const store = scoreStore();
       store.attempts = (store.attempts || 0) + 1;
