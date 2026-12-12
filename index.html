@@ -500,20 +500,144 @@
 
   <script>
     const catalog = {
-      regning: { short:"Regning", icon:"+", title:"Regning og tall", intro:"Utforsk tall, regnearter og smarte strategier for å regne.", lesson:"<h3>Regnearter</h3><p>Addisjon finner en sum, subtraksjon en differanse, multiplikasjon et produkt og divisjon en kvotient. Regn gjerne i deler og sjekk om svaret er rimelig.</p><code>28 + 17 = 28 + 10 + 7 = 45</code><p>Når flere regnearter står sammen, følger vi regnerekkefølgen: parenteser først, deretter multiplikasjon og divisjon, så addisjon og subtraksjon.</p>" },
-      tall: { short:"Tall", icon:"ℕ", title:"Tall og tallforståelse", intro:"Se hvordan tall kan representeres, sammenlignes og regnes med.", lesson:"<h3>Tallforståelse</h3><p>Plassverdisystemet gjør at sifferets plass bestemmer verdien. I tallet 3 482 er 3 tusen, 4 hundre, 8 tiere og 2 enere.</p><code>3 482 = 3 000 + 400 + 80 + 2</code><p>På ungdomstrinnet møter du også potenser og kvadratrøtter. 4² betyr 4 · 4, og √25 er 5.</p>" },
-      brok: { short:"Brøk", icon:"½", title:"Brøk", intro:"Brøk beskriver deler av en helhet og forholdet mellom mengder.", lesson:"<h3>Teller og nevner</h3><p>Nevneren viser hvor mange like deler helheten er delt i. Telleren forteller hvor mange deler vi har. Likeverdige brøker viser samme verdi.</p><code>1/2 = 2/4 = 4/8</code><p>For å legge sammen brøker med ulik nevner må du først skrive dem med felles nevner.</p>" },
-      desimal: { short:"Desimaltall", icon:"0,1", title:"Desimaltall", intro:"Bruk plassverdisystemet til å regne med tideler og hundredeler.", lesson:"<h3>Plassverdi</h3><p>Et siffer etter komma viser tideler, det neste hundredeler. Still opp desimaltall med komma under komma når du legger sammen eller trekker fra.</p><code>2,4 + 1,35 = 2,40 + 1,35 = 3,75</code>" },
-      prosent: { short:"Prosent", icon:"%", title:"Prosent og forhold", intro:"Prosent betyr hundredel og gjør det enklere å sammenligne deler av en helhet.", lesson:"<h3>Prosent som brøk og desimaltall</h3><p>Prosent betyr «per hundre». Derfor er 25 % det samme som 25/100 eller 0,25.</p><code>25 % av 80 = 0,25 · 80 = 20</code><p>Finn prosenten ved å dele delen på helheten og gange med 100.</p>" },
-      maling: { short:"Måling", icon:"↔", title:"Måling og enheter", intro:"Velg passende måleenheter og gjør om mellom dem.", lesson:"<h3>Enheter</h3><p>I metersystemet er det 10 millimeter i en centimeter, 100 centimeter i en meter og 1 000 meter i en kilometer. Tenk over om svaret skal bli større eller mindre når du bytter enhet.</p><code>2,5 m = 250 cm</code><p>Oppgi alltid enhet i praktiske svar.</p>" },
-      geometri: { short:"Geometri", icon:"△", title:"Geometri og måling", intro:"Undersøk figurer, vinkler, omkrets, areal og rom.", lesson:"<h3>Omkrets og areal</h3><p>Omkrets er lengden rundt en figur. Rektangelets omkrets er summen av alle sidene. Areal måler flaten inni figuren.</p><code>Rektangel: A = lengde · bredde<br>O = 2 · (lengde + bredde)</code><p>Husk enheter: areal oppgis i kvadratenheter, for eksempel cm².</p>" },
-      statistikk: { short:"Statistikk", icon:"▥", title:"Statistikk og data", intro:"Samle, vise og tolke data med tabeller og sentralmål.", lesson:"<h3>Gjennomsnitt, median og typetall</h3><p>Gjennomsnitt finner du ved å dele summen på antall verdier. Medianen er den midterste verdien når tallene står i rekkefølge. Typetallet forekommer oftest.</p><code>2, 4, 4, 10 → gjennomsnitt 5, median 4, typetall 4</code><p>Velg diagramtype etter hvilke data du vil vise.</p>" },
-      monster: { short:"Mønster", icon:"●", title:"Tallmønster og algebraiske mønstre", intro:"Beskriv hva som endrer seg i en tallfølge og finn en regel.", lesson:"<h3>Fra mønster til regel</h3><p>Se etter hvordan leddene endres fra gang til gang. En rekursiv regel forklarer neste steg; en direkte regel finner et vilkårlig ledd.</p><code>3, 7, 11, 15, … øker med 4<br>aₙ = 4n − 1</code><p>Du kan beskrive mønstre med ord, tegninger, tabeller og algebra.</p>" },
-      algebra: { short:"Algebra", icon:"x", title:"Algebra og ligninger", intro:"Bruk variabler til å beskrive sammenhenger og finne ukjente tall.", lesson:"<h3>Uttrykk og ligninger</h3><p>En variabel, som x, kan stå for et ukjent tall. Samle like ledd, og gjør samme operasjon på begge sider når du løser en ligning.</p><code>3x + 2 = 14<br>3x = 12<br>x = 4</code><p>Kontroller løsningen ved å sette den inn i den opprinnelige ligningen.</p>" },
-      ulikhet: { short:"Ulikheter", icon:"≤", title:"Ulikheter", intro:"Finn alle verdier som gjør en sammenligning sann.", lesson:"<h3>Løs og kontroller</h3><p>Ulikhetstegnene <, >, ≤ og ≥ viser hvilken side som har størst verdi. Løs ulikheter omtrent som ligninger. Hvis du ganger eller deler med et negativt tall, må ulikhetstegnet snus.</p><code>x + 4 ≥ 9  →  x ≥ 5</code><p>Test gjerne en verdi fra løsningsmengden og en verdi utenfor.</p>" },
-      funksjon: { short:"Funksjoner", icon:"ƒ", title:"Funksjoner og grafer", intro:"Vis hvordan en størrelse endrer seg når en annen størrelse endres.", lesson:"<h3>Funksjonsuttrykk og graf</h3><p>En funksjon knytter hver x-verdi til én y-verdi. Sammenhengen kan vises med en situasjon, tabell, graf eller et uttrykk.</p><code>f(x) = 2x + 1<br>f(3) = 2 · 3 + 1 = 7</code><p>I en lineær funksjon y = ax + b viser a stigningstallet, og b skjæringen med y-aksen.</p>" },
-      sannsynlighet: { short:"Sannsynlighet", icon:"◉", title:"Sannsynlighet", intro:"Beskriv hvor sannsynlig en hendelse er, og sammenlign mulige utfall.", lesson:"<h3>Like sannsynlige utfall</h3><p>Når alle utfall er like sannsynlige, er sannsynligheten for en hendelse antall gunstige utfall delt på antall mulige utfall.</p><code>P(hendelse) = gunstige utfall / mulige utfall</code><p>Sannsynlighet kan skrives som brøk, desimaltall eller prosent.</p>" },
-      algoritme: { short:"Algoritmer", icon:"→", title:"Algoritmer og programmering", intro:"Lag, test og forbedre presise steg som løser et problem.", lesson:"<h3>Planlegg, test, forbedre</h3><p>En algoritme er en tydelig oppskrift. Del problemet opp i mindre deler, følg stegene nøye, test ulike verdier og rett opp feil.</p><code>Start med x = 3<br>Gjenta 2 ganger: x = x + 4<br>Resultat: x = 11</code><p>Løkker gjentar handlinger, og vilkår lar programmet velge mellom ulike steg.</p>" }
+      regning: { short:"Regning", icon:"+", title:"Regning og tall", intro:"Utforsk tall, regnearter og smarte strategier for å regne.", lesson:`
+        <h3>Hva betyr regneartene?</h3>
+        <p>Addisjon setter sammen mengder og gir en sum. Subtraksjon finner forskjellen. Multiplikasjon er gjentatt addisjon, og divisjon deler en mengde i like store grupper. Du kan ofte kontrollere en divisjon ved å gange svaret med divisoren.</p>
+        <h3>Regn i deler</h3>
+        <p>Del tall opp i enklere deler. Da blir hoderegning lettere, og du kan følge med på hvor svaret kommer fra.</p>
+        <code>28 + 17 = 28 + 10 + 7 = 38 + 7 = 45<br>52 − 19 = 52 − 20 + 1 = 33</code>
+        <h3>Regnerekkefølge</h3>
+        <p>Regn ut parenteser først, deretter multiplikasjon og divisjon fra venstre mot høyre, og til slutt addisjon og subtraksjon fra venstre mot høyre.</p>
+        <code>3 + 4 · 2 = 3 + 8 = 11<br>(3 + 4) · 2 = 7 · 2 = 14</code>
+        <p>Et overslag hjelper deg å oppdage svar som virker urimelige. Her er 28 + 17 omtrent 30 + 20 = 50, så 45 er et rimelig svar.</p>` },
+      tall: { short:"Tall", icon:"ℕ", title:"Tall og tallforståelse", intro:"Se hvordan tall kan representeres, sammenlignes og regnes med.", lesson:`
+        <h3>Plassverdi</h3>
+        <p>Et siffer får verdi ut fra plassen det står på. Fra høyre har vi enere, tiere, hundrere og tusener. I desimaltall fortsetter plassene etter komma med tideler, hundredeler og tusendeler.</p>
+        <code>3 482 = 3 000 + 400 + 80 + 2<br>5,27 = 5 + 0,2 + 0,07</code>
+        <h3>Sammenligne og ordne tall</h3>
+        <p>Sammenlign først den største plassverdien der tallene er ulike. Tallet med størst siffer på denne plassen er størst. På tallinja ligger tallene lenger til høyre jo større de er.</p>
+        <code>4,8 &gt; 4,35 fordi 4,80 &gt; 4,35</code>
+        <h3>Potenser og kvadratrøtter</h3>
+        <p>En potens viser gjentatt multiplikasjon. Eksponenten forteller hvor mange ganger grunntallet brukes. Kvadratroten spør hvilket tall ganget med seg selv som gir tallet under rottegnet.</p>
+        <code>4² = 4 · 4 = 16<br>√25 = 5 fordi 5 · 5 = 25</code>` },
+      brok: { short:"Brøk", icon:"½", title:"Brøk", intro:"Brøk beskriver deler av en helhet og forholdet mellom mengder.", lesson:`
+        <h3>Teller og nevner</h3>
+        <p>Brøken a/b beskriver en helhet delt i b like store deler, der a av delene er valgt. Nevneren kan ikke være null. Brøker som 1/2 og 2/4 har samme verdi fordi både teller og nevner er ganget med det samme tallet.</p>
+        <code>1/2 = 2/4 = 4/8<br>6/8 = 3/4 (forkort med 2)</code>
+        <h3>Legge sammen og trekke fra</h3>
+        <p>Brøker må ha samme nevner før tellerne kan legges sammen eller trekkes fra. Finn en felles nevner ved å utvide brøkene.</p>
+        <code>1/3 + 1/4 = 4/12 + 3/12 = 7/12</code>
+        <h3>Brøk av en mengde</h3>
+        <p>For å finne en brøkdel av et tall deler du først på nevneren og ganger deretter med telleren.</p>
+        <code>3/5 av 20 = (20 ÷ 5) · 3 = 4 · 3 = 12</code>
+        <p>Sjekk om svaret er rimelig: 3/5 er litt mer enn halvparten, og litt mer enn halvparten av 20 er litt over 10.</p>` },
+      desimal: { short:"Desimal", icon:"0,1", title:"Desimaltall", intro:"Bruk plassverdisystemet til å regne med tideler og hundredeler.", lesson:`
+        <h3>Plassverdi etter komma</h3>
+        <p>Det første sifferet etter komma viser tideler, det neste hundredeler. Nuller kan brukes som plassholdere: 2,4 og 2,40 er samme tall. Husk at komma brukes i norske desimaltall.</p>
+        <code>3,47 = 3 + 0,4 + 0,07<br>2,4 = 2,40</code>
+        <h3>Addisjon og subtraksjon</h3>
+        <p>Still opp tallene slik at kommaene står rett under hverandre. Legg gjerne til nuller slik at tallene har like mange desimalplasser.</p>
+        <code>  2,40<br>+ 1,35<br>= 3,75</code>
+        <h3>Gange og dele med 10</h3>
+        <p>Når du ganger med 10, blir hver plassverdi ti ganger større; når du deler på 10, blir den en tidel. Det kan se ut som om komma flytter seg, men det er plassverdien som endres.</p>
+        <code>3,6 · 10 = 36<br>3,6 ÷ 10 = 0,36</code>` },
+      prosent: { short:"Prosent", icon:"%", title:"Prosent og forhold", intro:"Prosent betyr hundredel og gjør det enklere å sammenligne deler av en helhet.", lesson:`
+        <h3>Prosent, brøk og desimaltall</h3>
+        <p>Prosent betyr «per hundre». Prosent kan derfor skrives som en brøk med 100 i nevneren eller som et desimaltall ved å dele på 100.</p>
+        <code>25 % = 25/100 = 0,25 = 1/4</code>
+        <h3>Finne prosent av et tall</h3>
+        <p>Gjør prosenten om til desimaltall og gang med hele mengden. Du kan også finne 10 % først og bruke det videre.</p>
+        <code>25 % av 80 = 0,25 · 80 = 20<br>10 % av 80 = 8, derfor er 30 % = 3 · 8 = 24</code>
+        <h3>Finne hvor mange prosent en del er</h3>
+        <p>Del delen på helheten og gang med 100. Pass på å bruke helheten som nevner.</p>
+        <code>15 av 60: (15 ÷ 60) · 100 % = 25 %</code>
+        <p>Ved prosentvis økning eller nedgang regner du prosent av den opprinnelige verdien, ikke av den nye.</p>` },
+      maling: { short:"Måling", icon:"↔", title:"Måling og enheter", intro:"Velg passende måleenheter og gjør om mellom dem.", lesson:`
+        <h3>Velg en passende enhet</h3>
+        <p>Lengde måles for eksempel i millimeter (mm), centimeter (cm), meter (m) og kilometer (km). Masse kan måles i gram (g) og kilogram (kg), mens væske ofte måles i milliliter (ml) og liter (l). Velg en enhet som passer størrelsen du måler.</p>
+        <h3>Gjør om mellom enheter</h3>
+        <p>Fra meter til centimeter ganger du med 100. Fra centimeter til meter deler du på 100. Når du går til en mindre enhet, blir tallet større; når du går til en større enhet, blir tallet mindre.</p>
+        <code>2,5 m = 2,5 · 100 cm = 250 cm<br>750 ml = 750 ÷ 1 000 l = 0,75 l</code>
+        <h3>Tid og måleusikkerhet</h3>
+        <p>60 sekunder er ett minutt, og 60 minutter er én time. Målinger kan være litt unøyaktige, så skriv ikke flere desimaler enn målingen gir grunnlag for.</p>
+        <p>Ta alltid med enhet i svaret: 250 cm er en lengde, mens 250 alene ikke forteller hva som er målt.</p>` },
+      geometri: { short:"Geometri", icon:"△", title:"Geometri og måling", intro:"Undersøk figurer, vinkler, omkrets, areal og rom.", lesson:`
+        <h3>Figurer og vinkler</h3>
+        <p>En trekant har tre sider og vinklene i en trekant til sammen er 180°. En rett vinkel er 90°, en spiss vinkel er mindre enn 90°, og en stump vinkel er større enn 90° men mindre enn 180°.</p>
+        <code>To vinkler i en trekant er 50° og 60°.<br>Den siste vinkelen er 180° − 50° − 60° = 70°.</code>
+        <h3>Omkrets og areal</h3>
+        <p>Omkrets er den samlede lengden rundt en figur. Areal måler hvor stor flaten inni figuren er. Rektangelets areal er lengde ganger bredde; omkretsen er summen av alle sidene.</p>
+        <code>Rektangel med lengde 8 cm og bredde 3 cm:<br>A = 8 · 3 = 24 cm²<br>O = 8 + 3 + 8 + 3 = 22 cm</code>
+        <h3>Volum</h3>
+        <p>Volum måler hvor mye plass en romfigur tar. For en rett boks ganger du lengde, bredde og høyde. Volum oppgis i kubikkenheter, som cm³.</p>
+        <code>Boks: 4 cm · 3 cm · 2 cm = 24 cm³</code>
+        <p>Husk forskjellen: omkrets bruker lengdeenheter, areal bruker kvadratenheter, og volum bruker kubikkenheter.</p>` },
+      statistikk: { short:"Statistikk", icon:"▥", title:"Statistikk og data", intro:"Samle, vise og tolke data med tabeller og sentralmål.", lesson:`
+        <h3>Samle og vise data</h3>
+        <p>Statistikk hjelper oss å beskrive og sammenligne data. En tabell organiserer verdier, et stolpediagram sammenligner kategorier, og et linjediagram passer ofte når du vil vise endring over tid. Se alltid på overskrift, akser og enheter.</p>
+        <h3>Tre sentralmål</h3>
+        <p>Gjennomsnitt er summen delt på antall verdier. Median er den midterste verdien etter at tallene er sortert. Typetall er verdien som forekommer oftest.</p>
+        <code>Data: 2, 4, 4, 10<br>Gjennomsnitt: (2 + 4 + 4 + 10) ÷ 4 = 5<br>Median: (4 + 4) ÷ 2 = 4<br>Typetall: 4</code>
+        <h3>Spredning og tolkning</h3>
+        <p>Variasjonsbredden er største verdi minus minste verdi. I eksempelet er den 10 − 2 = 8. Gjennomsnittet påvirkes ofte mer av svært høye eller lave verdier enn medianen.</p>
+        <p>Et diagram kan gjøre mønstre tydelige, men en avkuttet akse eller ulik skala kan gi et misvisende inntrykk. Undersøk tallene før du trekker en konklusjon.</p>` },
+      monster: { short:"Mønster", icon:"●", title:"Tallmønster og algebraiske mønstre", intro:"Beskriv hva som endrer seg i en tallfølge og finn en regel.", lesson:`
+        <h3>Finn det som gjentar seg</h3>
+        <p>Et mønster kan ligge i tall, figurer eller en situasjon. Sammenlign ledd etter hverandre og spør hva som endres hver gang. En regel bør forklare alle leddene du kjenner, ikke bare det neste.</p>
+        <h3>Fra tallfølge til regel</h3>
+        <p>I følgen 3, 7, 11, 15 øker hvert tall med 4. Du kan bruke denne rekursive regelen for å finne neste tall, eller en direkte regel for å finne et vilkårlig ledd.</p>
+        <code>Start på 3, legg til 4 hver gang: 3, 7, 11, 15, 19, …<br>aₙ = 4n − 1<br>5. ledd: a₅ = 4 · 5 − 1 = 19</code>
+        <h3>Figurmønstre</h3>
+        <p>Tell hvor mange brikker figuren har på hvert trinn. Lag en tabell med trinnnummer og antall brikker, og se om antallet øker med en fast mengde. Bruk regelen til å forutsi et senere trinn og kontroller mot tegningen.</p>` },
+      algebra: { short:"Algebra", icon:"x", title:"Algebra og ligninger", intro:"Bruk variabler til å beskrive sammenhenger og finne ukjente tall.", lesson:`
+        <h3>Variabler og uttrykk</h3>
+        <p>En variabel, som x, står for et tall som kan variere eller som vi ennå ikke kjenner. Et uttrykk beskriver en beregning, men har ikke likhetstegn. Like ledd har samme variabeldel og kan samles.</p>
+        <code>3x + 2x − 4 = 5x − 4<br>2(x + 3) = 2x + 6</code>
+        <h3>Løs en ligning steg for steg</h3>
+        <p>En ligning sier at venstre og høyre side har samme verdi. Tenk på likhetstegnet som en balanse: Gjør den samme operasjonen på begge sider for å beholde balansen.</p>
+        <code>3x + 2 = 14<br>3x = 14 − 2 = 12<br>x = 12 ÷ 3 = 4</code>
+        <h3>Kontroller svaret</h3>
+        <p>Sett løsningen tilbake i den opprinnelige ligningen. Hvis begge sider blir like, stemmer løsningen.</p>
+        <code>3 · 4 + 2 = 14, altså stemmer x = 4.</code>` },
+      ulikhet: { short:"Ulikheter", icon:"≤", title:"Ulikheter", intro:"Finn alle verdier som gjør en sammenligning sann.", lesson:`
+        <h3>Les ulikhetstegnene</h3>
+        <p>Tegnet &lt; betyr «mindre enn», &gt; betyr «større enn», ≤ betyr «mindre enn eller lik», og ≥ betyr «større enn eller lik». Den spisse siden av tegnet peker mot det minste tallet.</p>
+        <code>3 &lt; 5 betyr at 3 er mindre enn 5.<br>x ≥ 5 betyr at x kan være 5 eller et større tall.</code>
+        <h3>Løs en ulikhet</h3>
+        <p>Løs omtrent som en ligning: gjør samme regneoperasjon på begge sider. Løsningen er ofte mange tall, ikke bare ett tall.</p>
+        <code>x + 4 ≥ 9<br>x ≥ 9 − 4<br>x ≥ 5</code>
+        <h3>Når du ganger eller deler med et negativt tall</h3>
+        <p>Da må ulikhetstegnet snus. Det skyldes at rekkefølgen på tallene snur når de skifter fortegn.</p>
+        <code>−2x &lt; 6<br>x &gt; −3</code>
+        <p>Kontroller med en verdi som skal passe, for eksempel x = 6 i x ≥ 5, og en verdi som ikke skal passe, for eksempel x = 4.</p>` },
+      funksjon: { short:"Funksjoner", icon:"ƒ", title:"Funksjoner og grafer", intro:"Vis hvordan en størrelse endrer seg når en annen størrelse endres.", lesson:`
+        <h3>Hva er en funksjon?</h3>
+        <p>En funksjon gir nøyaktig én utverdi y for hver innverdi x. Den samme sammenhengen kan vises med ord, en verditabell, en graf eller et funksjonsuttrykk.</p>
+        <h3>Sett inn en verdi</h3>
+        <p>I uttrykket f(x) = 2x + 1 ganger du x med 2 og legger til 1. For å finne f(3) setter du 3 inn der x står.</p>
+        <code>f(x) = 2x + 1<br>f(3) = 2 · 3 + 1 = 7<br>f(0) = 2 · 0 + 1 = 1</code>
+        <h3>Lineære funksjoner</h3>
+        <p>En lineær funksjon har formen y = ax + b. Tallet a er stigningstallet: hvor mye y endrer seg når x øker med 1. Tallet b er y-verdien når x = 0, altså der grafen krysser y-aksen.</p>
+        <code>y = 2x + 1: Når x øker med 1, øker y med 2.<br>Tabell: x = 0, 1, 2 gir y = 1, 3, 5.</code>` },
+      sannsynlighet: { short:"Sannsynlighet", icon:"◉", title:"Sannsynlighet", intro:"Beskriv hvor sannsynlig en hendelse er, og sammenlign mulige utfall.", lesson:`
+        <h3>Mulige og gunstige utfall</h3>
+        <p>Et utfall er et mulig resultat av et forsøk. En hendelse kan bestå av ett eller flere utfall. Når alle utfall er like sannsynlige, finner du sannsynligheten ved å dele antall gunstige utfall på antall mulige utfall.</p>
+        <code>P(hendelse) = gunstige utfall ÷ mulige utfall</code>
+        <h3>Eksempel: kast med terning</h3>
+        <p>En vanlig terning har seks like sannsynlige utfall: 1, 2, 3, 4, 5 og 6. Tre av dem er partall, så sannsynligheten for partall er 3 av 6.</p>
+        <code>P(partall) = 3/6 = 1/2 = 50 %</code>
+        <h3>Fra teori til forsøk</h3>
+        <p>Teoretisk sannsynlighet beskriver hva vi forventer på lang sikt. Eksperimentell sannsynlighet regnes fra resultatene i et faktisk forsøk. Ved mange gjentakelser blir resultatet ofte nærmere den teoretiske sannsynligheten.</p>
+        <p>Sannsynlighet ligger alltid mellom 0 og 1, eller mellom 0 % og 100 %. En umulig hendelse har sannsynlighet 0; en sikker hendelse har sannsynlighet 1.</p>` },
+      algoritme: { short:"Algoritmer", icon:"→", title:"Algoritmer og programmering", intro:"Lag, test og forbedre presise steg som løser et problem.", lesson:`
+        <h3>En oppskrift for å løse et problem</h3>
+        <p>En algoritme er en presis rekkefølge med steg som fører til et resultat. Stegene må være tydelige nok til at en annen person eller datamaskin kan følge dem. Del gjerne et stort problem opp i mindre deler.</p>
+        <h3>Følg en løkke</h3>
+        <p>En løkke gjentar en eller flere handlinger. Spor verdien etter hvert steg, slik at du ser hva algoritmen faktisk gjør.</p>
+        <code>Start med x = 3<br>Gjenta 2 ganger: x = x + 4<br>Etter første runde: x = 7<br>Etter andre runde: x = 11</code>
+        <h3>Vilkår, testing og feil</h3>
+        <p>Et vilkår lar algoritmen velge mellom ulike steg, for eksempel «hvis tallet er partall, skriv partall; ellers skriv oddetall». Test med flere typer input, også grenseverdier. Hvis resultatet er feil, følg stegene ett for ett for å finne hvor feilen oppstår.</p>
+        <code>Hvis x er delelig med 2 → «partall»<br>Ellers → «oddetall»</code>` }
     };
 
     const bands = {
